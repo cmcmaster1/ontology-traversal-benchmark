@@ -1,0 +1,230 @@
+# =============================================================================
+# Clinical reasoning ontology
+# =============================================================================
+# This file defines HOW the demo thinks through a clinical question. It is not a
+# disease list: the candidate space lives in disease_demo.yaml (anchored to MeSH
+# 2026). Every node is deliberately reviewable by a clinician: description,
+# question type, the exact wording to send to the decision engine, and criteria.
+#
+# question_type values:
+#   choice    - one option from criteria
+#   noul      - yes/no probability
+#   score     - ordered rubric
+#   fanout    - many atomic questions submitted together (speculative fan-out)
+#   retrieval - traverse the disease ontology
+#   pipeline  - a sequence of deterministic steps in code
+#
+# Nothing here prescribes, orders, or acts. Nodes only ask for judgments.
+# =============================================================================
+
+version: "1.1.0"
+root: diagnostic_reasoning
+
+nodes:
+
+  diagnostic_reasoning:
+    description: Root of the clinical reasoning workflow for a consultation.
+    question_type: pipeline
+    instructions: null
+    children:
+      - identify_dominant_problem
+      - characterise_time_course
+      - characterise_anatomical_pattern
+      - inflammatory_vs_noninflammatory
+      - identify_systemic_features
+      - identify_disease_family
+      - generate_candidates
+      - assess_candidates
+      - assess_discriminating_features
+      - identify_missing_information
+
+  identify_dominant_problem:
+    description: Establish what the dominant problem actually is.
+    question_type: choice
+    instructions: >-
+      What is the dominant clinical problem in this consultation?
+    criteria:
+      musculoskeletal_pain: Pain arising from joints, muscles, or periarticular structures
+      weakness: Reduced power or functional weakness as the main problem
+      swelling: Joint or soft-tissue swelling as the main problem
+      systemic_illness: Fever, weight loss, or constitutional illness dominating the picture
+      neurological: Numbness, weakness, or altered sensation of neurological character
+      chest_cardiorespiratory: Chest, breathlessness, or cardiorespiratory symptoms
+      abdominal_urinary: Abdominal or urinary symptoms
+      skin: Rash or skin change
+      cognitive_psychiatric: Mood, memory, or behavioural change
+      other: A dominant problem not covered above
+    consumes: []
+    produces: [dominant_problem]
+
+  characterise_time_course:
+    description: Acute, subacute, or chronic, and the tempo of progression.
+    question_type: choice
+    instructions: >-
+      How would you characterise the time course of the dominant problem?
+    criteria:
+      hyperacute_hours: Maximum severity within hours
+      acute_days: Onset over one to three days
+      subacute_weeks: Onset over one to six weeks
+      chronic_months: Present for more than three months
+      chronic_with_recent_change: Longstanding problem with a recent change
+      unknown: The transcript does not establish a time course
+    produces: [time_course]
+
+  characterise_anatomical_pattern:
+    description: Where the problem is, and whether it is focal or widespread.
+    question_type: fanout
+    instructions: >-
+      Answer each atomic question about the anatomical distribution of the problem.
+    criteria:
+      questions:
+        - id: focal_vs_multisystem
+          type: choice
+          instructions: Is the problem focal or multisystem?
+          criteria:
+            focal: Confined to one region or system
+            regional: Involves one region plus adjacent structures
+            multisystem: Involves two or more distinct systems
+            unclear: Insufficient information
+        - id: proximal_vs_distal
+          type: choice
+          instructions: If musculoskeletal, is the distribution proximal, distal, or both?
+          criteria:
+            proximal: Shoulders, hips, or proximal limb muscles
+            distal: Hands, feet, wrists, or ankles
+            both: Both proximal and distal involvement
+            not_applicable: Not a musculoskeletal distribution
+        - id: articular_vs_periarticular_vs_muscular
+          type: choice
+          instructions: Is the problem articular, periarticular, or muscular?
+          criteria:
+            articular: Within the joint
+            periarticular: Bursa, tendon, or enthesis
+            muscular: Muscle
+            mixed: More than one of these
+            unclear: Insufficient information
+        - id: symmetric_vs_asymmetric
+          type: choice
+          instructions: Is the involvement symmetric or asymmetric?
+          criteria:
+            symmetric: Both sides affected similarly
+            asymmetric: One side predominates
+            not_applicable: Distribution not applicable
+            unclear: Insufficient information
+    produces: [anatomical_pattern]
+
+  inflammatory_vs_noninflammatory:
+    description: Is there an inflammatory phenotype or a mechanical/degenerative one?
+    question_type: fanout
+    instructions: >-
+      Answer each atomic question independently from the available state.
+    criteria:
+      questions:
+        - id: inflammatory_features_present
+          type: noul
+          instructions: Does the current clinical state contain features of an inflammatory process?
+          criteria:
+            "true": Morning stiffness, systemic features, or objective synovitis supporting inflammation
+            "false": No inflammatory features are described or documented
+        - id: mechanical_pattern_present
+          type: noul
+          instructions: Does the current clinical state describe a mechanical or degenerative pattern?
+          criteria:
+            "true": Symptoms worse with use and better with rest, without systemic features
+            "false": No mechanical pattern is described
+        - id: raised_inflammatory_markers_present
+          type: noul
+          instructions: Are there objectively raised inflammatory markers in the supplied state?
+          criteria:
+            "true": CRP or ESR are documented as raised
+            "false": CRP and ESR are not documented as raised, or are not available
+            not_mentioned_note: Not available is not the same as normal
+    produces: [inflammatory_phenotype]
+
+  identify_systemic_features:
+    description: Systemic and constitutional features that change the differential.
+    question_type: fanout
+    instructions: >-
+      Answer each atomic question independently from the available state.
+    criteria:
+      questions:
+        - id: systemic_inflammatory_features_present
+          type: noul
+          instructions: Are constitutional or systemic inflammatory features present?
+        - id: fever_present
+          type: noul
+          instructions: Is fever documented or reported?
+        - id: weight_loss_present
+          type: noul
+          instructions: Is unintentional weight loss documented or reported?
+        - id: night_sweats_present
+          type: noul
+          instructions: Are night sweats documented or reported?
+        - id: recent_infection_present
+          type: noul
+          instructions: Is there a recent infection or recent infective procedure?
+    produces: [systemic_features]
+
+  identify_disease_family:
+    description: Broad family routing over the disease ontology.
+    question_type: choice
+    instructions: >-
+      Which broad disease family does the current clinical state most suggest?
+      Use the state only; if the state is insufficient to separate families, say so.
+    criteria:
+      inflammatory_musculoskeletal: Inflammatory joint, muscle, or periarticular disease
+      connective_tissue: Autoimmune connective tissue disease
+      vasculitic: Large, medium, or small vessel vasculitis
+      infectious: Bacterial, viral, or mycobacterial infection, including bone and joint infection
+      malignant: Malignancy or paraneoplastic disease
+      neurologic: Primary neurological or nerve root disease
+      endocrine_metabolic: Endocrine or metabolic bone and muscle disease
+      mechanical_degenerative: Mechanical, degenerative, or soft-tissue disease
+      drug_related: Symptoms attributable to a drug
+      other: A family not covered above
+    produces: [disease_family]
+
+  generate_candidates:
+    description: Retrieve candidate diseases from the disease ontology for the selected families.
+    question_type: retrieval
+    instructions: >-
+      Retrieve candidate diseases from the disease ontology along the selected
+      families; this is code-driven traversal, not a model question.
+    consumes: [disease_family, time_course, anatomical_pattern]
+    produces: [candidates]
+
+  assess_candidates:
+    description: Independently judge whether each candidate remains a plausible explanation.
+    question_type: fanout
+    instructions: >-
+      Given the available clinical state, is each named condition a plausible
+      explanation that should remain in the differential diagnosis?
+      Judge each condition independently. Do not compare conditions.
+      A plausibility judgment is not a diagnosis and does not exclude alternatives.
+    criteria:
+      "true": The state contains features consistent with this condition
+      "false": The state contradicts this condition or contains no supporting features
+      note: Missing information must not be read as a negative.
+    consumes: [candidates]
+    produces: [candidate_scores]
+
+  assess_discriminating_features:
+    description: For leading candidates, test the features that separate them.
+    question_type: fanout
+    instructions: >-
+      Answer each atomic discriminating question independently. These are the
+      features that separate the leading candidates from each other.
+    consumes: [candidate_scores]
+    produces: [discriminators]
+
+  identify_missing_information:
+    description: Which clinically important items are genuinely not yet known.
+    question_type: fanout
+    instructions: >-
+      For each item, judge whether the clinical state is missing information that
+      would change the leading considerations. Missing means not documented in the
+      supplied state. It does not mean absent or normal.
+    criteria:
+      note: Ask only for items that would genuinely change the leading differential.
+    consumes: [candidate_scores, discriminators]
+    produces: [missing_information]

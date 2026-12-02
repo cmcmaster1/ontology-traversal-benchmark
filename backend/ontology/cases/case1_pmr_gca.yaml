@@ -1,0 +1,87 @@
+# =============================================================================
+# Synthetic demonstration case 1 - PMR evolving to possible GCA
+# =============================================================================
+# Entirely synthetic. No real patient. Used by the replay runner and the
+# evaluation harness.
+#
+# Clinical shape: older adult with bilateral girdle symptoms and prolonged
+# morning stiffness with raised inflammatory markers -> an inflammatory
+# musculoskeletal picture. Cranial/ischaemic features are introduced later, at
+# which point the background GCA watcher should surface without being asked.
+# =============================================================================
+
+id: case1_pmr_gca
+title: "PMR evolving to possible GCA"
+note: >-
+  Synthetic consultation. Bilateral shoulder and hip girdle pain with prolonged
+  morning stiffness and raised CRP/ESR, followed by new headache, scalp
+  tenderness, jaw claudication, and transient visual blurring.
+speed_factor: 1.0
+
+demographics:
+  age: 71
+  sex: female
+
+expectations:
+  - after_segment: 14
+    watcher: possible_gca_ischaemic_features
+    expected: false
+  - after_segment: 22
+    watcher: possible_gca_ischaemic_features
+    expected: true
+  - question: "What are the top differentials?"
+    expected_intent: diagnostic_reasoning
+    expected_candidates: [polymyalgia_rheumatica]
+  - question: "Could this be GCA?"
+    expected_intent: diagnostic_reasoning
+    expected_candidates: [giant_cell_arteritis]
+  - question: "What would distinguish PMR from elderly-onset RA?"
+    expected_intent: diagnostic_reasoning
+  - question: "Anything here that makes a JAK inhibitor unsafe?"
+    expected_intent: medication_safety
+
+script:
+  - speaker: clinician
+    text: "Good morning, please take a seat. What has been troubling you?"
+  - speaker: patient
+    text: "I have been very stiff and sore, doctor. Both shoulders and both hips are painful."
+  - speaker: clinician
+    text: "How long has this been going on?"
+  - speaker: patient
+    text: "It has been going on for months now, getting slowly worse."
+  - speaker: clinician
+    text: "Is there stiffness in the morning?"
+  - speaker: patient
+    text: "Yes, the morning stiffness is terrible. It takes about two hours before I loosen up."
+  - speaker: clinician
+    text: "Any swelling in your hands or wrists?"
+  - speaker: patient
+    text: "No, no swelling in the hands. My rings still fit me."
+  - speaker: clinician
+    text: "Have you had any fevers, weight loss or night sweats?"
+  - speaker: patient
+    text: "No fevers, no weight loss, and no night sweats. I am otherwise well in myself."
+  - speaker: clinician
+    text: "I have arranged some bloods. Your CRP is 54 and your ESR is 48."
+  - speaker: clinician
+    text: "I think this is a probable polymyalgia rheumatica. Let us start prednisolone 15 milligrams once daily and review you in a week."
+  - speaker: patient
+    text: "Already? That is a relief. When should I expect it to help?"
+  - speaker: clinician
+    text: "Usually within a few days. Come back sooner if anything changes."
+  - speaker: clinician
+    text: "Before you go, have you had any headaches at all?"
+  - speaker: patient
+    text: "Actually, now you mention it, I have had a headache for the last few days."
+  - speaker: clinician
+    text: "Where is the headache?"
+  - speaker: patient
+    text: "Around my temples, and my scalp is tender when I brush my hair."
+  - speaker: clinician
+    text: "Any jaw pain when you chew?"
+  - speaker: patient
+    text: "Yes, my jaw aches when I eat."
+  - speaker: clinician
+    text: "Any change in your vision?"
+  - speaker: patient
+    text: "I had a few minutes of blurred vision yesterday. It frightened me."

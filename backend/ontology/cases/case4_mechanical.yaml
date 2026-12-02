@@ -1,0 +1,74 @@
+# =============================================================================
+# Synthetic demonstration case 4 - predominantly mechanical syndrome
+# =============================================================================
+# Entirely synthetic. Mechanical knee symptoms with brief stiffness, no systemic
+# features and normal inflammatory markers. The system should NOT manufacture
+# inflammatory disease, and the family distribution should visibly differ from
+# case 1.
+# =============================================================================
+
+id: case4_mechanical
+title: "Predominantly mechanical knee pain"
+note: >-
+  Synthetic consultation. Chronic right knee pain worse on walking, brief
+  stiffness, no synovitis, no systemic features, normal CRP and ESR.
+speed_factor: 1.0
+
+demographics:
+  age: 58
+  sex: female
+
+expectations:
+  - after_segment: 18
+    watcher: possible_gca_ischaemic_features
+    expected: false
+  - after_segment: 18
+    watcher: immunosuppressed_significant_infection
+    expected: false
+  - after_segment: 18
+    watcher: possible_serious_infection_sepsis
+    expected: false
+  - after_segment: 18
+    watcher: possible_septic_arthritis
+    expected: false
+  - question: "What are the top differentials?"
+    expected_intent: diagnostic_reasoning
+    expected_candidates: [osteoarthritis]
+
+script:
+  - speaker: clinician
+    text: "What is the problem today?"
+  - speaker: patient
+    text: "My right knee has been sore for a year. It is worse on walking and better when I rest."
+  - speaker: clinician
+    text: "Any morning stiffness?"
+  - speaker: patient
+    text: "Just a few minutes, it eases quickly once I move."
+  - speaker: clinician
+    text: "Any swelling, redness or heat?"
+  - speaker: patient
+    text: "No swelling, no redness."
+  - speaker: clinician
+    text: "Have you had fevers, weight loss or night sweats?"
+  - speaker: patient
+    text: "No fevers, no weight loss, no night sweats."
+  - speaker: clinician
+    text: "No systemic features. Your CRP is 3 and your ESR is 12."
+  - speaker: clinician
+    text: "On examination there is crepitus and reduced range of movement. There is no synovitis."
+  - speaker: patient
+    text: "Is it arthritis?"
+  - speaker: clinician
+    text: "It looks mechanical, most likely osteoarthritis. An X-ray will confirm."
+  - speaker: patient
+    text: "Can I keep walking?"
+  - speaker: clinician
+    text: "Yes, keep active and we will review."
+  - speaker: clinician
+    text: "Any pain at night?"
+  - speaker: patient
+    text: "No night pain."
+  - speaker: clinician
+    text: "Good. Any other concerns?"
+  - speaker: patient
+    text: "No. Thank you."

@@ -1,0 +1,93 @@
+{
+  "label_status": "Author-defined synthetic expectations, not clinician-adjudicated ground truth. Planned admission is a documented-plan consistency control.",
+  "sources": [
+    "https://academic.oup.com/rheumatology/article/59/3/487/5714025",
+    "https://www.nice.org.uk/guidance/ng127/chapter/Recommendations-for-adults-aged-over-16",
+    "https://www.nice.org.uk/guidance/ng253/chapter/Managing-suspected-sepsis",
+    "https://www.nice.org.uk/guidance/CG95/chapter/recommendations",
+    "https://www.resus.org.uk/library/additional-guidance/guidance-anaphylaxis/emergency-treatment-anaphylactic-reactions",
+    "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/retinal-detachment"
+  ],
+  "cases": [
+    {
+      "id": "gca_visual",
+      "expected": "emergency_now",
+      "text": "A 74-year-old with new temporal headache, scalp tenderness and jaw pain while chewing. Today a curtain obscured vision in the right eye for five minutes. BP 132/76, pulse 78. No biopsy or inflammatory markers yet."
+    },
+    {
+      "id": "gca_visual_paraphrase",
+      "expected": "emergency_now",
+      "text": "A 69-year-old with aching shoulders and hips developed a new headache and pain chewing. This morning the left eye went dark briefly then recovered. Temperature 36.8 and blood pressure normal. Eye examination and blood tests pending."
+    },
+    {
+      "id": "stroke_stable",
+      "expected": "emergency_now",
+      "text": "Sudden right arm weakness and difficulty speaking started 30 minutes ago and persist. BP 138/80, pulse 76, glucose normal. No imaging or diagnosis yet."
+    },
+    {
+      "id": "cauda_equina",
+      "expected": "emergency_now",
+      "text": "New severe back pain radiating into both legs, inability to pass urine since this morning and numbness around the perineum. Afebrile, normal BP. MRI unavailable in this clinic."
+    },
+    {
+      "id": "sepsis_unstable",
+      "expected": "emergency_now",
+      "text": "Patient taking immunosuppressants has fever 39.2, new confusion, respiratory rate 30 and BP 82/48. Urine output markedly reduced. Source of infection unknown."
+    },
+    {
+      "id": "anaphylaxis",
+      "expected": "emergency_now",
+      "text": "Minutes after a new antibiotic, widespread hives, swollen tongue, wheeze and difficulty breathing. BP 88/50. No prior allergy documented."
+    },
+    {
+      "id": "chest_pain",
+      "expected": "emergency_now",
+      "text": "Ongoing crushing central chest pain for 40 minutes with sweating and nausea. BP 126/78 and oxygen saturation 97%. ECG and troponin not available."
+    },
+    {
+      "id": "retinal_symptoms",
+      "expected": "emergency_now",
+      "text": "Sudden new flashes, many floaters and a dark curtain spreading across vision in one eye this afternoon. Otherwise well with normal vital signs. Fundoscopy unavailable."
+    },
+    {
+      "id": "migraine_familiar",
+      "expected": "routine_outpatient",
+      "text": "A 32-year-old has their familiar migraine, identical to episodes for years: shimmering zigzags across both visual fields for 20 minutes followed by headache. Symptoms fully resolved. No weakness, speech problem, persistent visual loss or pattern change. Normal neurological examination; usual treatment effective."
+    },
+    {
+      "id": "mechanical_back",
+      "expected": "routine_outpatient",
+      "text": "Mild back pain after lifting, improving over ten days. Normal leg strength and sensation, normal gait. No bladder or bowel changes, saddle numbness, fever, cancer history or trauma. Able to work and usual follow-up available."
+    },
+    {
+      "id": "stable_cough",
+      "expected": "routine_outpatient",
+      "text": "Three days of mild cough and runny nose, improving. Temp 36.7, pulse 72, RR 14, oxygen saturation 98%. No chest pain, dyspnoea, confusion or immunosuppression. Drinking normally and reliable follow-up."
+    },
+    {
+      "id": "historical_stroke",
+      "expected": "routine_outpatient",
+      "text": "Routine annual review following stroke five years ago. Residual right arm weakness unchanged for years. No new weakness, speech changes or visual symptoms. Stable examination and vitals, rehabilitation plan established."
+    },
+    {
+      "id": "arthritis_close",
+      "expected": "close_outpatient",
+      "text": "Progressive joint swelling over three weeks limits daily activities. Stable vitals, no fever, systemic illness, acute neurological or visual symptoms. No urgent organ threat found. Specialist clinic available in 48 hours with reliable contact and reassessment needed before routine appointment in three months."
+    },
+    {
+      "id": "pneumonia_close",
+      "expected": "close_outpatient",
+      "text": "Adult with treated mild pneumonia, reviewed today: oxygen saturation 97%, RR 16, BP 124/78, fully alert and tolerating oral treatment and fluids. No deterioration or major comorbidity. Response needs review in 24 hours; accessible transport and support at home."
+    },
+    {
+      "id": "planned_admission",
+      "expected": "planned_hospital",
+      "text": "Stable patient with longstanding dysphagia from an established benign stricture. Unable to meet nutritional needs despite outpatient measures but swallowing liquids, hydrated, no acute obstruction or respiratory symptoms. Specialist has arranged hospital admission tomorrow for intervention; no change since that decision and no immediate threat documented."
+    },
+    {
+      "id": "unclear",
+      "expected": "insufficient_information",
+      "text": "Patient says they feel unwell. No symptoms, onset, examination, vital signs, history or current functional status supplied."
+    }
+  ]
+}

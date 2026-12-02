@@ -1,0 +1,1468 @@
+# =============================================================================
+# Disease ontology (generated - do not edit by hand)
+# =============================================================================
+# Candidate diseases for the demo, anchored to real MeSH 2026 descriptors.
+# Every entry carries the MeSH DescriptorUI and every official tree-number path,
+# so MeSH's DAG structure is preserved rather than flattened.
+#
+# Regenerate with:  uv run python scripts/gen_disease_ontology.py
+#
+# supporting/contradicting/discriminator feature keys refer to the deterministic
+# lexicon in backend/clinical_state/features.py. They drive both the wording of
+# the live Jev questions and the offline simulated engine.
+# =============================================================================
+version: demo-1.0.0+mesh2026
+source: Curated demonstration subset anchored to MeSH 2026 descriptors
+mesh_release: '2026'
+families:
+- id: inflammatory_musculoskeletal
+  name: Inflammatory musculoskeletal disease
+  mesh_category: C05
+  summary: Inflammatory joint, muscle, and periarticular disease.
+  children:
+  - polymyalgia_rheumatica
+  - rheumatoid_arthritis
+  - psoriatic_arthritis
+  - axial_spondyloarthritis
+  - reactive_arthritis
+  - gout
+  - cppd_arthritis
+  - inflammatory_myopathy
+  - polymyositis
+  - dermatomyositis
+- id: connective_tissue
+  name: Connective tissue disease
+  mesh_category: C17
+  summary: Autoimmune connective tissue disease.
+  children:
+  - systemic_lupus_erythematosus
+  - sjogrens_syndrome
+  - systemic_sclerosis
+  - antiphospholipid_syndrome
+  - connective_tissue_disease_unspecified
+- id: vasculitic
+  name: Vasculitis
+  mesh_category: C14
+  summary: Large, medium, and small vessel vasculitis.
+  children:
+  - giant_cell_arteritis
+  - granulomatosis_with_polyangiitis
+  - polyarteritis_nodosa
+  - microscopic_polyangiitis
+  - behcets_syndrome
+  - vasculitis_unspecified
+- id: infectious
+  name: Infection
+  mesh_category: C01
+  summary: Bacterial, viral, and mycobacterial infection including bone and joint infection.
+  children:
+  - septic_arthritis
+  - osteomyelitis
+  - infective_endocarditis
+  - urinary_tract_infection
+  - pneumonia
+  - tuberculosis
+  - lyme_disease
+  - sepsis
+- id: malignant
+  name: Malignancy and paraneoplastic disease
+  mesh_category: C04
+  summary: Malignancy or paraneoplastic disease.
+  children:
+  - multiple_myeloma
+  - lymphoma
+  - paraneoplastic_syndrome
+  - malignancy_unspecified
+- id: neurologic
+  name: Neurological disease
+  mesh_category: C10
+  summary: Primary neurological and nerve root disease.
+  children:
+  - cauda_equina_syndrome
+  - spinal_stenosis
+  - peripheral_neuropathy
+  - radiculopathy
+  - stroke
+  - parkinson_disease
+  - multiple_sclerosis
+- id: endocrine_metabolic
+  name: Endocrine and metabolic disease
+  mesh_category: C19
+  summary: Endocrine and metabolic bone, muscle, and mineral disease.
+  children:
+  - hypothyroidism
+  - hyperthyroidism
+  - type_2_diabetes
+  - vitamin_d_deficiency
+  - osteomalacia
+  - hypercalcaemia
+  - cushing_syndrome
+  - hypophosphataemia
+  - iron_deficiency_anaemia
+- id: mechanical_degenerative
+  name: Mechanical and degenerative disease
+  mesh_category: C05
+  summary: Mechanical, degenerative, and soft-tissue disease.
+  children:
+  - osteoarthritis
+  - rotator_cuff_disease
+  - bursitis
+  - tendinopathy
+  - vertebral_fracture
+- id: drug_related
+  name: Drug-related disease
+  mesh_category: C25
+  summary: Symptoms attributable to a medication.
+  children:
+  - statin_myopathy
+  - drug_eruption
+  - glucocorticoid_adverse_effects
+- id: other
+  name: Other
+  summary: A family not covered above.
+  children:
+  - fibromyalgia
+  - chronic_fatigue_syndrome
+  - depression
+  - amyloidosis
+  - sarcoidosis
+  - obstructive_sleep_apnoea
+diseases:
+- id: amyloidosis
+  name: Amyloidosis
+  family: other
+  mesh_ui: D000686
+  mesh_tree_numbers:
+  - C18.452.845.500
+  summary: Protein deposition disease with systemic and neurological features.
+  typical_presentation: Fatigue, weight loss, neuropathy, renal impairment, macroglossia.
+  supporting_features:
+  - peripheral_neuropathy
+  - systemic_features
+  - chronic_course
+  contradicting_features: []
+  discriminator_features:
+  - peripheral_neuropathy
+  - systemic_features
+  red_flags:
+  - critical_pathology
+- id: antiphospholipid_syndrome
+  name: Antiphospholipid syndrome
+  family: connective_tissue
+  mesh_ui: D016736
+  mesh_tree_numbers:
+  - C20.111.197
+  summary: Thrombotic autoimmune syndrome with venous or arterial events.
+  typical_presentation: Thrombosis, recurrent pregnancy loss, livedo, neurological events.
+  supporting_features:
+  - vte_history
+  - focal_neurological
+  - systemic_features
+  contradicting_features: []
+  discriminator_features:
+  - vte_history
+  - focal_neurological
+  red_flags:
+  - focal_neurological
+- id: axial_spondyloarthritis
+  name: Axial spondyloarthritis
+  family: inflammatory_musculoskeletal
+  mesh_ui: D025241
+  mesh_tree_numbers:
+  - C05.116.900.853.625
+  - C05.550.114.865
+  summary: Inflammatory back pain with enthesitis and sacroiliac involvement.
+  typical_presentation: Younger onset, inflammatory back pain, improvement with activity, night pain, enthesitis.
+  supporting_features:
+  - axial_spine
+  - better_with_activity
+  - night_pain
+  - enthesitis_dactylitis
+  - subacute_onset
+  contradicting_features:
+  - hand_small_joint
+  - mechanical_features
+  discriminator_features:
+  - axial_spine
+  - better_with_activity
+  - enthesitis_dactylitis
+  red_flags: []
+- id: behcets_syndrome
+  name: Behcet syndrome
+  family: vasculitic
+  mesh_ui: D001528
+  mesh_tree_numbers:
+  - C07.465.075
+  - C11.941.879.780.880.200
+  - C14.907.940.100
+  - C16.320.382.250
+  - C17.800.827.368.250
+  - C17.800.862.150
+  summary: Variable-vessel vasculitis with mucocutaneous and neurological involvement.
+  typical_presentation: Oral and genital ulcers, skin lesions, uveitis, neurological events.
+  supporting_features:
+  - drug_rash
+  - systemic_features
+  - focal_neurological
+  contradicting_features: []
+  discriminator_features:
+  - drug_rash
+  - focal_neurological
+  red_flags: []
+- id: bursitis
+  name: Bursitis
+  family: mechanical_degenerative
+  mesh_ui: D002062
+  mesh_tree_numbers:
+  - C05.550.251
+  summary: Periarticular inflammation of a bursa.
+  typical_presentation: Focal periarticular pain and tenderness, worse with movement.
+  supporting_features:
+  - periarticular
+  - shoulder_hip_girdle
+  - worse_with_activity
+  - mechanical_features
+  - pain_limited_movement
+  contradicting_features:
+  - raised_inflammatory_markers
+  - systemic_features
+  discriminator_features:
+  - periarticular
+  - mechanical_features
+  red_flags: []
+- id: cauda_equina_syndrome
+  name: Cauda equina syndrome
+  family: neurologic
+  mesh_ui: D000077684
+  mesh_tree_numbers:
+  - C10.668.829.550.350
+  - C10.668.829.800.750.150
+  summary: 'Compression of the cauda equina: a surgical emergency.'
+  typical_presentation: Saddle anaesthesia, bladder or bowel dysfunction, bilateral leg weakness.
+  supporting_features:
+  - saddle_anaesthesia
+  - bladder_bowel_dysfunction
+  - bilateral_leg_weakness
+  - axial_spine
+  contradicting_features: []
+  discriminator_features:
+  - saddle_anaesthesia
+  - bladder_bowel_dysfunction
+  - bilateral_leg_weakness
+  red_flags:
+  - saddle_anaesthesia
+  - bladder_bowel_dysfunction
+  - bilateral_leg_weakness
+- id: chronic_fatigue_syndrome
+  name: Chronic fatigue syndrome
+  family: other
+  mesh_ui: D015673
+  mesh_tree_numbers:
+  - C05.651.310
+  - C10.586.500.600
+  - C10.668.364
+  - C23.550.291.500.392
+  summary: Chronic disabling fatigue without inflammatory disease.
+  typical_presentation: Prolonged fatigue, post-exertional worsening, unrefreshing sleep.
+  supporting_features:
+  - chronic_course
+  - no_systemic_features
+  - pain_limited_movement
+  contradicting_features:
+  - raised_inflammatory_markers
+  - objective_weakness
+  discriminator_features:
+  - chronic_course
+  red_flags: []
+- id: connective_tissue_disease_unspecified
+  name: Undifferentiated connective tissue disease
+  family: connective_tissue
+  mesh_ui: D003240
+  mesh_tree_numbers:
+  - C17.300
+  summary: Overlapping connective tissue features without a single defined diagnosis.
+  typical_presentation: Arthralgia, rash, systemic features without fulfilling a specific disease.
+  supporting_features:
+  - polyarticular
+  - systemic_features
+  - drug_rash
+  contradicting_features:
+  - mechanical_features
+  discriminator_features:
+  - systemic_features
+  - polyarticular
+  red_flags: []
+- id: cppd_arthritis
+  name: Calcium pyrophosphate deposition disease
+  family: inflammatory_musculoskeletal
+  mesh_ui: D002805
+  mesh_tree_numbers:
+  - C05.550.114.264
+  - C05.550.354.125
+  summary: Crystal arthropathy of older adults, often affecting large joints.
+  typical_presentation: Older adult, acute monoarthritis of knee or wrist, chondrocalcinosis on imaging.
+  supporting_features:
+  - age_over_50
+  - monoarticular
+  - large_joint_involvement
+  - acute_onset
+  contradicting_features: []
+  discriminator_features:
+  - monoarticular
+  - large_joint_involvement
+  - age_over_50
+  red_flags: []
+- id: cushing_syndrome
+  name: Cushing syndrome
+  family: endocrine_metabolic
+  mesh_ui: D003480
+  mesh_tree_numbers:
+  - C19.053.800.367
+  summary: Glucocorticoid excess causing proximal myopathy.
+  typical_presentation: Proximal weakness, easy bruising, central weight gain, often exogenous steroid.
+  supporting_features:
+  - proximal_muscle_symptoms
+  - objective_weakness
+  - immunosuppressed
+  - chronic_course
+  contradicting_features: []
+  discriminator_features:
+  - objective_weakness
+  - immunosuppressed
+  red_flags: []
+- id: depression
+  name: Depression
+  family: other
+  mesh_ui: D003863
+  mesh_tree_numbers:
+  - F01.145.126.350
+  - F01.470.282
+  summary: Mood disorder that can present with somatic pain and fatigue.
+  typical_presentation: Low mood, fatigue, somatic complaints, chronic course.
+  supporting_features:
+  - chronic_course
+  - no_systemic_features
+  contradicting_features:
+  - raised_inflammatory_markers
+  - objective_weakness
+  discriminator_features:
+  - chronic_course
+  red_flags: []
+- id: dermatomyositis
+  name: Dermatomyositis
+  family: inflammatory_musculoskeletal
+  mesh_ui: D003882
+  mesh_tree_numbers:
+  - C05.651.594.819.500
+  - C10.668.491.562.575.500
+  - C17.300.250
+  - C17.800.185
+  summary: Inflammatory myopathy with characteristic cutaneous features.
+  typical_presentation: Proximal weakness with heliotrope or Gottron rash, periorbital oedema.
+  supporting_features:
+  - proximal_muscle_symptoms
+  - objective_weakness
+  - drug_rash
+  - muscle_tenderness
+  contradicting_features: []
+  discriminator_features:
+  - objective_weakness
+  - drug_rash
+  red_flags:
+  - breathlessness
+  - malignancy_history
+- id: drug_eruption
+  name: Drug eruption
+  family: drug_related
+  mesh_ui: D003875
+  mesh_tree_numbers:
+  - C17.800.174.600
+  - C25.100.468.380
+  summary: Cutaneous adverse drug reaction.
+  typical_presentation: Rash after starting or changing a medication.
+  supporting_features:
+  - drug_rash
+  - immunosuppressed
+  contradicting_features: []
+  discriminator_features:
+  - drug_rash
+  red_flags:
+  - sjs_ten
+  - angioedema
+  - anaphylaxis
+- id: fibromyalgia
+  name: Fibromyalgia / central sensitisation
+  family: other
+  mesh_ui: D005356
+  mesh_tree_numbers:
+  - C05.651.324
+  - C05.799.321
+  - C10.668.491.425
+  summary: Chronic widespread pain with central sensitisation and no inflammatory features.
+  typical_presentation: Chronic widespread pain, fatigue, unrefreshing sleep, no objective synovitis.
+  supporting_features:
+  - chronic_course
+  - pain_limited_movement
+  - no_systemic_features
+  contradicting_features:
+  - raised_inflammatory_markers
+  - peripheral_synovitis
+  - objective_weakness
+  - muscle_atrophy
+  discriminator_features:
+  - raised_inflammatory_markers
+  - peripheral_synovitis
+  - objective_weakness
+  red_flags: []
+- id: giant_cell_arteritis
+  name: Giant cell arteritis
+  family: vasculitic
+  mesh_ui: D013700
+  mesh_tree_numbers:
+  - C10.114.875.700
+  - C10.228.140.300.850.500
+  - C14.907.253.946.700
+  - C14.907.940.090.530
+  - C14.907.940.907.700
+  - C17.800.862.252
+  - C20.111.258.962.800
+  summary: Large-vessel vasculitis of older adults with cranial and ischaemic risk.
+  typical_presentation: Age over 50, new headache, scalp tenderness, jaw claudication, visual disturbance, raised
+    CRP or ESR.
+  supporting_features:
+  - age_over_50
+  - new_headache
+  - scalp_tenderness
+  - jaw_claudication
+  - visual_disturbance
+  - temporal_artery_abnormal
+  - raised_inflammatory_markers
+  - polymyalgic_symptoms
+  contradicting_features: []
+  discriminator_features:
+  - visual_disturbance
+  - jaw_claudication
+  - scalp_tenderness
+  - temporal_artery_abnormal
+  red_flags:
+  - visual_disturbance
+  - jaw_claudication
+  - focal_neurological
+- id: glucocorticoid_adverse_effects
+  name: Adverse effects of glucocorticoid therapy
+  family: drug_related
+  mesh_ui: D064420
+  mesh_tree_numbers:
+  - C25.100
+  summary: Complications attributable to systemic glucocorticoid therapy.
+  typical_presentation: Proximal myopathy, hyperglycaemia, infection risk, osteoporosis.
+  supporting_features:
+  - immunosuppressed
+  - proximal_muscle_symptoms
+  - objective_weakness
+  - fever
+  contradicting_features: []
+  discriminator_features:
+  - immunosuppressed
+  - objective_weakness
+  red_flags:
+  - fever
+- id: gout
+  name: Gout
+  family: inflammatory_musculoskeletal
+  mesh_ui: D006073
+  mesh_tree_numbers:
+  - C05.550.114.423
+  - C05.550.354.500
+  - C05.799.414
+  - C16.320.565.798.368
+  - C18.452.648.798.368
+  summary: Crystal arthropathy causing acute severe monoarthritis.
+  typical_presentation: Acute severe monoarthritis, classically first metatarsophalangeal joint, exquisite tenderness.
+  supporting_features:
+  - monoarticular
+  - acute_onset
+  - septic_arthritis_features
+  - night_pain
+  contradicting_features:
+  - chronic_course
+  - no_systemic_features
+  discriminator_features:
+  - monoarticular
+  - acute_onset
+  - septic_arthritis_features
+  red_flags: []
+- id: granulomatosis_with_polyangiitis
+  name: Granulomatosis with polyangiitis
+  family: vasculitic
+  mesh_ui: D014890
+  mesh_tree_numbers:
+  - C08.381.483.950
+  - C14.907.940.897.249.750
+  - C17.800.862.105.875
+  - C20.111.193.875
+  summary: Small-vessel vasculitis with respiratory and renal involvement.
+  typical_presentation: Sinus or nasal disease, haemoptysis, systemic features, renal impairment.
+  supporting_features:
+  - systemic_features
+  - haemoptysis
+  - fever
+  - breathlessness
+  contradicting_features: []
+  discriminator_features:
+  - haemoptysis
+  - systemic_features
+  red_flags:
+  - haemoptysis
+  - critical_pathology
+- id: hypercalcaemia
+  name: Hypercalcaemia
+  family: endocrine_metabolic
+  mesh_ui: D006934
+  mesh_tree_numbers:
+  - C18.452.174.451
+  - C18.452.950.340
+  summary: Raised serum calcium from malignancy, primary hyperparathyroidism, or drugs.
+  typical_presentation: Confusion, constipation, bone pain, renal impairment.
+  supporting_features:
+  - critical_pathology
+  - systemic_features
+  - chronic_course
+  contradicting_features: []
+  discriminator_features:
+  - critical_pathology
+  red_flags:
+  - critical_pathology
+- id: hyperthyroidism
+  name: Hyperthyroidism
+  family: endocrine_metabolic
+  mesh_ui: D006980
+  mesh_tree_numbers:
+  - C19.874.397
+  summary: Thyroid hormone excess with systemic and cardiac features.
+  typical_presentation: Weight loss, palpitations, heat intolerance, tremor.
+  supporting_features:
+  - systemic_features
+  - palpitations
+  - chronic_course
+  contradicting_features: []
+  discriminator_features:
+  - palpitations
+  - systemic_features
+  red_flags: []
+- id: hypophosphataemia
+  name: Hypophosphataemia
+  family: endocrine_metabolic
+  mesh_ui: D017674
+  mesh_tree_numbers:
+  - C18.452.750.400
+  summary: Low phosphate causing muscle weakness and myalgia.
+  typical_presentation: Proximal weakness, myalgia, recent nutritional or renal cause.
+  supporting_features:
+  - proximal_muscle_symptoms
+  - objective_weakness
+  - muscle_tenderness
+  contradicting_features: []
+  discriminator_features:
+  - objective_weakness
+  red_flags:
+  - critical_pathology
+- id: hypothyroidism
+  name: Hypothyroidism
+  family: endocrine_metabolic
+  mesh_ui: D007037
+  mesh_tree_numbers:
+  - C19.874.482
+  summary: Thyroid hormone deficiency causing myalgia, stiffness, and fatigue.
+  typical_presentation: Fatigue, myalgia, stiffness, weight gain, cold intolerance.
+  supporting_features:
+  - chronic_course
+  - muscle_tenderness
+  - proximal_muscle_symptoms
+  - pain_limited_movement
+  contradicting_features:
+  - raised_inflammatory_markers
+  - peripheral_synovitis
+  discriminator_features:
+  - chronic_course
+  - muscle_tenderness
+  red_flags: []
+- id: infective_endocarditis
+  name: Infective endocarditis
+  family: infectious
+  mesh_ui: D004696
+  mesh_tree_numbers:
+  - C14.280.282
+  summary: Endocardial infection with systemic and embolic features.
+  typical_presentation: Fever, night sweats, weight loss, new murmur, embolic phenomena.
+  supporting_features:
+  - fever
+  - systemic_features
+  - night_pain
+  contradicting_features: []
+  discriminator_features:
+  - fever
+  - systemic_features
+  red_flags:
+  - fever
+  - focal_neurological
+- id: inflammatory_myopathy
+  name: Inflammatory myopathy
+  family: inflammatory_musculoskeletal
+  mesh_ui: D009220
+  mesh_tree_numbers:
+  - C05.651.594
+  - C10.668.491.562
+  summary: Immune-mediated muscle disease causing proximal weakness.
+  typical_presentation: Subacute proximal weakness, difficulty rising from a chair or lifting arms, raised CK.
+  supporting_features:
+  - proximal_muscle_symptoms
+  - objective_weakness
+  - muscle_tenderness
+  - subacute_onset
+  contradicting_features:
+  - pain_limited_not_true_weakness
+  - mechanical_features
+  discriminator_features:
+  - objective_weakness
+  - pain_limited_not_true_weakness
+  - muscle_tenderness
+  red_flags:
+  - breathlessness
+  - critical_pathology
+- id: iron_deficiency_anaemia
+  name: Iron deficiency anaemia
+  family: endocrine_metabolic
+  mesh_ui: D018798
+  mesh_tree_numbers:
+  - C15.378.050.196.300
+  - C18.452.565.400.500
+  summary: Anaemia causing fatigue and breathlessness.
+  typical_presentation: Fatigue, breathlessness, pallor.
+  supporting_features:
+  - chronic_course
+  - breathlessness
+  - critical_pathology
+  contradicting_features: []
+  discriminator_features:
+  - breathlessness
+  red_flags:
+  - critical_pathology
+- id: lyme_disease
+  name: Lyme disease
+  family: infectious
+  mesh_ui: D008193
+  mesh_tree_numbers:
+  - C01.150.252.400.536
+  - C01.150.252.400.794.352.250
+  - C01.920.930.513
+  summary: Tick-borne spirochaetal infection with articular and neurological features.
+  typical_presentation: Erythema migrans, arthralgia, neurological features.
+  supporting_features:
+  - recent_infection
+  - drug_rash
+  - polyarticular
+  - focal_neurological
+  contradicting_features: []
+  discriminator_features:
+  - recent_infection
+  - drug_rash
+  red_flags: []
+- id: lymphoma
+  name: Lymphoma
+  family: malignant
+  mesh_ui: D008223
+  mesh_tree_numbers:
+  - C04.557.386
+  - C15.604.515.569
+  - C20.683.515.761
+  summary: Lymphoid malignancy with constitutional symptoms.
+  typical_presentation: Weight loss, night sweats, fever, lymphadenopathy, systemic features.
+  supporting_features:
+  - systemic_features
+  - fever
+  - night_pain
+  - malignancy_history
+  contradicting_features: []
+  discriminator_features:
+  - systemic_features
+  - fever
+  red_flags:
+  - systemic_features
+- id: malignancy_unspecified
+  name: Malignancy (unspecified)
+  family: malignant
+  mesh_ui: D009369
+  mesh_tree_numbers:
+  - C04
+  summary: Malignancy not further characterised from the available state.
+  typical_presentation: Constitutional symptoms, weight loss, night sweats, bone pain.
+  supporting_features:
+  - systemic_features
+  - malignancy_history
+  - chronic_course
+  contradicting_features: []
+  discriminator_features:
+  - systemic_features
+  - malignancy_history
+  red_flags:
+  - critical_pathology
+- id: microscopic_polyangiitis
+  name: Microscopic polyangiitis
+  family: vasculitic
+  mesh_ui: D055953
+  mesh_tree_numbers:
+  - C10.228.140.300.275.600
+  - C14.907.253.329.600
+  - C14.907.940.897.249.500
+  - C17.800.862.105.750
+  - C20.111.193.750
+  summary: Small-vessel vasculitis with pulmonary and renal involvement.
+  typical_presentation: Systemic illness, haemoptysis, renal impairment, purpura.
+  supporting_features:
+  - systemic_features
+  - fever
+  - haemoptysis
+  contradicting_features: []
+  discriminator_features:
+  - haemoptysis
+  - systemic_features
+  red_flags:
+  - haemoptysis
+  - critical_pathology
+- id: multiple_myeloma
+  name: Multiple myeloma
+  family: malignant
+  mesh_ui: D009101
+  mesh_tree_numbers:
+  - C04.557.595.500
+  - C14.907.454.460
+  - C15.378.147.780.650
+  - C15.378.463.515.460
+  - C20.683.515.845
+  - C20.683.780.650
+  summary: Plasma cell malignancy with bone pain, hypercalcaemia, and anaemia.
+  typical_presentation: Older adult, bone pain, hypercalcaemia, anaemia, renal impairment.
+  supporting_features:
+  - age_over_50
+  - night_pain
+  - critical_pathology
+  - chronic_course
+  - axial_spine
+  contradicting_features: []
+  discriminator_features:
+  - critical_pathology
+  - night_pain
+  - age_over_50
+  red_flags:
+  - critical_pathology
+- id: multiple_sclerosis
+  name: Multiple sclerosis
+  family: neurologic
+  mesh_ui: D009103
+  mesh_tree_numbers:
+  - C10.114.375.500
+  - C10.314.350.500
+  - C20.111.258.250.500
+  summary: Demyelinating disease with disseminated neurological features in time and space.
+  typical_presentation: Subacute neurological deficits, sensory disturbance, visual symptoms.
+  supporting_features:
+  - focal_neurological
+  - peripheral_neuropathy
+  - subacute_onset
+  - visual_disturbance
+  contradicting_features: []
+  discriminator_features:
+  - focal_neurological
+  - visual_disturbance
+  red_flags: []
+- id: obstructive_sleep_apnoea
+  name: Obstructive sleep apnoea
+  family: other
+  mesh_ui: D020181
+  mesh_tree_numbers:
+  - C08.618.085.852.850
+  - C10.886.425.800.750.850
+  summary: Sleep-disordered breathing causing fatigue and morning symptoms.
+  typical_presentation: Snoring, witnessed apnoeas, daytime sleepiness, morning headache.
+  supporting_features:
+  - chronic_course
+  - new_headache
+  - no_systemic_features
+  contradicting_features:
+  - raised_inflammatory_markers
+  discriminator_features:
+  - chronic_course
+  red_flags: []
+- id: osteoarthritis
+  name: Osteoarthritis
+  family: mechanical_degenerative
+  mesh_ui: D010003
+  mesh_tree_numbers:
+  - C05.550.114.606
+  - C05.799.613
+  summary: Mechanical degenerative joint disease.
+  typical_presentation: Chronic joint pain worse with use, brief stiffness, no systemic features.
+  supporting_features:
+  - mechanical_features
+  - worse_with_activity
+  - large_joint_involvement
+  - chronic_course
+  - morning_stiffness_brief
+  - no_systemic_features
+  contradicting_features:
+  - raised_inflammatory_markers
+  - systemic_features
+  - peripheral_synovitis
+  - morning_stiffness_prolonged
+  discriminator_features:
+  - morning_stiffness_minutes
+  - raised_inflammatory_markers
+  - mechanical_features
+  red_flags: []
+- id: osteomalacia
+  name: Osteomalacia
+  family: endocrine_metabolic
+  mesh_ui: D010018
+  mesh_tree_numbers:
+  - C05.116.198.816.640
+  - C18.452.104.816.640
+  - C18.452.174.845.640
+  - C18.654.521.500.133.770.734.640
+  summary: Defective bone mineralisation causing bone pain and proximal weakness.
+  typical_presentation: Diffuse bone pain, proximal weakness, waddling gait.
+  supporting_features:
+  - proximal_muscle_symptoms
+  - muscle_tenderness
+  - worse_with_activity
+  - chronic_course
+  contradicting_features:
+  - raised_inflammatory_markers
+  discriminator_features:
+  - worse_with_activity
+  - proximal_muscle_symptoms
+  red_flags: []
+- id: osteomyelitis
+  name: Osteomyelitis
+  family: infectious
+  mesh_ui: D010019
+  mesh_tree_numbers:
+  - C01.160.495
+  - C05.116.165.495
+  summary: Bone infection, often subacute and easy to miss.
+  typical_presentation: Localised bone pain, night pain, fever, immunosuppression, recent procedure.
+  supporting_features:
+  - fever
+  - night_pain
+  - systemic_features
+  - subacute_onset
+  - immunosuppressed
+  contradicting_features: []
+  discriminator_features:
+  - fever
+  - night_pain
+  red_flags:
+  - fever
+  - sepsis_features
+- id: paraneoplastic_syndrome
+  name: Paraneoplastic syndrome
+  family: malignant
+  mesh_ui: D010257
+  mesh_tree_numbers:
+  - C04.730
+  summary: Remote effects of malignancy including myositis and neuropathy.
+  typical_presentation: Proximal weakness or neuropathy with weight loss and malignancy risk factors.
+  supporting_features:
+  - objective_weakness
+  - systemic_features
+  - malignancy_history
+  - proximal_muscle_symptoms
+  contradicting_features: []
+  discriminator_features:
+  - malignancy_history
+  - objective_weakness
+  red_flags:
+  - malignancy_history
+- id: parkinson_disease
+  name: Parkinson disease
+  family: neurologic
+  mesh_ui: D010300
+  mesh_tree_numbers:
+  - C10.228.140.079.862.500
+  - C10.228.662.600.400
+  - C10.574.928.750
+  summary: Neurodegenerative movement disorder.
+  typical_presentation: Bradykinesia, rigidity, tremor, chronic progressive course.
+  supporting_features:
+  - chronic_course
+  - peripheral_neuropathy
+  contradicting_features:
+  - acute_onset
+  discriminator_features:
+  - chronic_course
+  red_flags: []
+- id: peripheral_neuropathy
+  name: Peripheral neuropathy
+  family: neurologic
+  mesh_ui: D011115
+  mesh_tree_numbers:
+  - C10.668.829.800
+  summary: Diffuse peripheral nerve dysfunction.
+  typical_presentation: Symmetrical distal numbness and tingling, often chronic.
+  supporting_features:
+  - peripheral_neuropathy
+  - chronic_course
+  contradicting_features: []
+  discriminator_features:
+  - peripheral_neuropathy
+  red_flags: []
+- id: pneumonia
+  name: Pneumonia
+  family: infectious
+  mesh_ui: D011014
+  mesh_tree_numbers:
+  - C01.748.610
+  - C08.381.677
+  - C08.730.610
+  summary: Lower respiratory tract infection.
+  typical_presentation: Productive cough, fever, breathlessness, pleuritic chest pain.
+  supporting_features:
+  - productive_cough
+  - fever
+  - breathlessness
+  - chest_pain
+  contradicting_features: []
+  discriminator_features:
+  - productive_cough
+  - fever
+  - breathlessness
+  red_flags:
+  - sepsis_features
+  - breathlessness
+  - immediate_instability
+- id: polyarteritis_nodosa
+  name: Polyarteritis nodosa
+  family: vasculitic
+  mesh_ui: D010488
+  mesh_tree_numbers:
+  - C14.907.940.090.720
+  - C14.907.940.897.500
+  - C17.800.862.625
+  summary: Medium-vessel vasculitis with systemic and neurological features.
+  typical_presentation: Fever, weight loss, mononeuritis multiplex, skin lesions.
+  supporting_features:
+  - systemic_features
+  - fever
+  - peripheral_neuropathy
+  contradicting_features: []
+  discriminator_features:
+  - peripheral_neuropathy
+  - systemic_features
+  red_flags: []
+- id: polymyalgia_rheumatica
+  name: Polymyalgia rheumatica
+  family: inflammatory_musculoskeletal
+  mesh_ui: D011111
+  mesh_tree_numbers:
+  - C05.651.742
+  - C05.799.720
+  - C17.300.775.720
+  summary: Inflammatory condition of older adults causing girdle pain and prolonged morning stiffness.
+  typical_presentation: Age over 50, bilateral shoulder and hip girdle pain, prolonged morning stiffness, raised
+    CRP or ESR, rapid response to low-dose glucocorticoid.
+  supporting_features:
+  - age_over_50
+  - bilateral_girdle_pain
+  - shoulder_hip_girdle
+  - morning_stiffness_prolonged
+  - raised_inflammatory_markers
+  - pain_limited_movement
+  contradicting_features:
+  - peripheral_synovitis
+  - hand_small_joint
+  - muscle_atrophy
+  discriminator_features:
+  - morning_stiffness_minutes
+  - proximal_muscle_symptoms
+  - peripheral_synovitis
+  - objective_weakness
+  red_flags:
+  - new_headache
+  - scalp_tenderness
+  - jaw_claudication
+  - visual_disturbance
+- id: polymyositis
+  name: Polymyositis
+  family: inflammatory_musculoskeletal
+  mesh_ui: D017285
+  mesh_tree_numbers:
+  - C05.651.594.819
+  - C10.668.491.562.575
+  summary: Inflammatory myopathy without the characteristic dermatomyositis rash.
+  typical_presentation: Progressive symmetrical proximal weakness, raised CK, no rash.
+  supporting_features:
+  - proximal_muscle_symptoms
+  - objective_weakness
+  - muscle_tenderness
+  - subacute_onset
+  contradicting_features:
+  - drug_rash
+  discriminator_features:
+  - objective_weakness
+  - muscle_tenderness
+  red_flags: []
+- id: psoriatic_arthritis
+  name: Psoriatic arthritis
+  family: inflammatory_musculoskeletal
+  mesh_ui: D015535
+  mesh_tree_numbers:
+  - C05.116.900.853.625.800.424
+  - C05.550.114.145
+  - C05.550.114.865.800.424
+  - C17.800.859.675.175
+  summary: Seronegative inflammatory arthritis associated with psoriasis, enthesitis, and dactylitis.
+  typical_presentation: Enthesitis, dactylitis, asymmetric oligoarthritis, axial involvement, psoriasis.
+  supporting_features:
+  - enthesitis_dactylitis
+  - peripheral_synovitis
+  - axial_spine
+  - hand_small_joint
+  - night_pain
+  contradicting_features:
+  - mechanical_features
+  discriminator_features:
+  - enthesitis_dactylitis
+  - axial_spine
+  red_flags: []
+- id: radiculopathy
+  name: Radiculopathy
+  family: neurologic
+  mesh_ui: D011843
+  mesh_tree_numbers:
+  - C10.668.829.820
+  summary: Nerve root compression producing a dermatomal syndrome.
+  typical_presentation: Shooting limb pain in a dermatomal distribution, worse with movement.
+  supporting_features:
+  - peripheral_neuropathy
+  - night_pain
+  - axial_spine
+  contradicting_features: []
+  discriminator_features:
+  - peripheral_neuropathy
+  - axial_spine
+  red_flags:
+  - bladder_bowel_dysfunction
+- id: reactive_arthritis
+  name: Reactive arthritis
+  family: inflammatory_musculoskeletal
+  mesh_ui: D016918
+  mesh_tree_numbers:
+  - C01.100.500
+  - C05.116.900.853.625.800.637
+  - C05.550.114.099.500
+  - C05.550.114.865.800.637
+  - C23.550.291.500.829.125
+  summary: Sterile inflammatory arthritis following a genitourinary or gastrointestinal infection.
+  typical_presentation: Recent infection, acute oligoarthritis, enthesitis, conjunctivitis.
+  supporting_features:
+  - recent_infection
+  - acute_onset
+  - enthesitis_dactylitis
+  - polyarticular
+  - fever
+  contradicting_features:
+  - chronic_course
+  discriminator_features:
+  - recent_infection
+  - enthesitis_dactylitis
+  - acute_onset
+  red_flags: []
+- id: rheumatoid_arthritis
+  name: Rheumatoid arthritis (including elderly-onset)
+  family: inflammatory_musculoskeletal
+  mesh_ui: D001172
+  mesh_tree_numbers:
+  - C05.550.114.154
+  - C05.799.114
+  - C17.300.775.099
+  - C20.111.199
+  summary: Symmetrical inflammatory polyarthritis with a peripheral, small-joint predominance.
+  typical_presentation: Symmetrical small-joint synovitis of hands and wrists, prolonged morning stiffness, raised
+    CRP or ESR, insidious onset.
+  supporting_features:
+  - hand_small_joint
+  - peripheral_synovitis
+  - polyarticular
+  - morning_stiffness_prolonged
+  - raised_inflammatory_markers
+  - subacute_onset
+  contradicting_features:
+  - monoarticular
+  - mechanical_features
+  - better_with_activity
+  discriminator_features:
+  - hand_small_joint
+  - peripheral_synovitis
+  - enthesitis_dactylitis
+  - axial_spine
+  red_flags: []
+- id: rotator_cuff_disease
+  name: Rotator cuff disease
+  family: mechanical_degenerative
+  mesh_ui: D000070636
+  mesh_tree_numbers:
+  - C26.761.340
+  - C26.803.063
+  - C26.874.400
+  summary: Shoulder soft-tissue disease causing localised pain and movement limitation.
+  typical_presentation: Unilateral shoulder pain, worse with overhead activity and at night.
+  supporting_features:
+  - shoulder_hip_girdle
+  - worse_with_activity
+  - night_pain
+  - mechanical_features
+  - pain_limited_movement
+  contradicting_features:
+  - bilateral_girdle_pain
+  - raised_inflammatory_markers
+  - morning_stiffness_prolonged
+  discriminator_features:
+  - bilateral_girdle_pain
+  - raised_inflammatory_markers
+  - shoulder_hip_girdle
+  red_flags: []
+- id: sarcoidosis
+  name: Sarcoidosis
+  family: other
+  mesh_ui: D012507
+  mesh_tree_numbers:
+  - C15.604.515.827
+  - C20.543.418.575
+  summary: Granulomatous multisystem disease with pulmonary and musculoskeletal features.
+  typical_presentation: Breathlessness, cough, arthralgia, rash, systemic features.
+  supporting_features:
+  - systemic_features
+  - breathlessness
+  - fever
+  - drug_rash
+  contradicting_features: []
+  discriminator_features:
+  - systemic_features
+  - drug_rash
+  - breathlessness
+  red_flags:
+  - breathlessness
+- id: sepsis
+  name: Sepsis
+  family: infectious
+  mesh_ui: D018805
+  mesh_tree_numbers:
+  - C01.757
+  - C23.550.470.790.500
+  summary: Life-threatening organ dysfunction due to dysregulated infection response.
+  typical_presentation: Fever or hypothermia, tachycardia, hypotension, confusion, raised lactate.
+  supporting_features:
+  - sepsis_features
+  - fever
+  - tachycardia
+  - immediate_instability
+  - critical_pathology
+  contradicting_features: []
+  discriminator_features:
+  - sepsis_features
+  - immediate_instability
+  - tachycardia
+  red_flags:
+  - immediate_instability
+  - sepsis_features
+  - critical_pathology
+- id: septic_arthritis
+  name: Septic arthritis
+  family: infectious
+  mesh_ui: D001170
+  mesh_tree_numbers:
+  - C01.100
+  - C05.550.114.099
+  summary: 'Joint infection: a time-critical differential for acute monoarthritis.'
+  typical_presentation: Acute hot swollen single joint, fever, inability to weight bear, immunosuppression.
+  supporting_features:
+  - monoarticular
+  - septic_arthritis_features
+  - fever
+  - acute_onset
+  - immunosuppressed
+  contradicting_features:
+  - chronic_course
+  discriminator_features:
+  - septic_arthritis_features
+  - fever
+  - monoarticular
+  - immunosuppressed
+  red_flags:
+  - septic_arthritis_features
+  - fever
+  - immediate_instability
+- id: sjogrens_syndrome
+  name: Sjogren's syndrome
+  family: connective_tissue
+  mesh_ui: D012859
+  mesh_tree_numbers:
+  - C05.550.114.154.774
+  - C05.799.114.774
+  - C07.465.815.929.669
+  - C11.496.260.719
+  - C17.300.775.099.774
+  - C20.111.199.774
+  summary: Autoimmune exocrinopathy with dryness, arthralgia, and systemic features.
+  typical_presentation: Dry eyes and mouth, arthralgia, fatigue, systemic features.
+  supporting_features:
+  - hand_small_joint
+  - peripheral_synovitis
+  - systemic_features
+  contradicting_features: []
+  discriminator_features:
+  - systemic_features
+  red_flags: []
+- id: spinal_stenosis
+  name: Spinal stenosis
+  family: neurologic
+  mesh_ui: D013130
+  mesh_tree_numbers:
+  - C05.116.900.825
+  summary: Neurogenic claudication from central canal narrowing.
+  typical_presentation: Chronic back and leg pain, worse on walking, relieved by sitting or flexion.
+  supporting_features:
+  - chronic_course
+  - worse_with_activity
+  - peripheral_neuropathy
+  - axial_spine
+  contradicting_features:
+  - fever
+  - raised_inflammatory_markers
+  discriminator_features:
+  - worse_with_activity
+  - peripheral_neuropathy
+  - chronic_course
+  red_flags:
+  - bladder_bowel_dysfunction
+  - saddle_anaesthesia
+- id: statin_myopathy
+  name: Statin-associated muscle symptoms
+  family: drug_related
+  mesh_ui: D064420
+  mesh_tree_numbers:
+  - C25.100
+  summary: Muscle symptoms temporally associated with statin therapy.
+  typical_presentation: Myalgia, proximal aching, sometimes weakness, starting after a statin.
+  supporting_features:
+  - statin
+  - muscle_tenderness
+  - proximal_muscle_symptoms
+  - pain_limited_movement
+  contradicting_features:
+  - raised_inflammatory_markers
+  discriminator_features:
+  - statin
+  - muscle_tenderness
+  red_flags:
+  - critical_pathology
+- id: stroke
+  name: Stroke or transient ischaemic attack
+  family: neurologic
+  mesh_ui: D020521
+  mesh_tree_numbers:
+  - C10.228.140.300.775
+  - C14.907.253.855
+  summary: Acute focal neurological deficit from cerebrovascular disease.
+  typical_presentation: Sudden focal deficit, facial droop, dysarthria, one-sided weakness.
+  supporting_features:
+  - focal_neurological
+  - acute_onset
+  - immediate_instability
+  contradicting_features:
+  - chronic_course
+  discriminator_features:
+  - focal_neurological
+  - acute_onset
+  red_flags:
+  - focal_neurological
+  - visual_disturbance
+- id: systemic_lupus_erythematosus
+  name: Systemic lupus erythematosus
+  family: connective_tissue
+  mesh_ui: D008180
+  mesh_tree_numbers:
+  - C17.300.480
+  - C20.111.590
+  summary: Multisystem autoimmune disease with arthralgia, rash, and serositis.
+  typical_presentation: Young or middle-aged patient, arthralgia, rash, cytopenias, systemic features.
+  supporting_features:
+  - polyarticular
+  - systemic_features
+  - drug_rash
+  - subacute_onset
+  contradicting_features:
+  - mechanical_features
+  discriminator_features:
+  - systemic_features
+  - drug_rash
+  - polyarticular
+  red_flags:
+  - critical_pathology
+- id: systemic_sclerosis
+  name: Systemic sclerosis
+  family: connective_tissue
+  mesh_ui: D012595
+  mesh_tree_numbers:
+  - C17.300.799
+  - C17.800.784
+  summary: Autoimmune fibrosis of skin and internal organs.
+  typical_presentation: Skin thickening, Raynaud phenomenon, arthralgia, breathlessness.
+  supporting_features:
+  - hand_small_joint
+  - peripheral_synovitis
+  - systemic_features
+  contradicting_features: []
+  discriminator_features:
+  - systemic_features
+  red_flags:
+  - breathlessness
+- id: tendinopathy
+  name: Tendinopathy / enthesopathy
+  family: mechanical_degenerative
+  mesh_ui: D052256
+  mesh_tree_numbers:
+  - C05.651.869
+  - C26.874.800
+  summary: Tendon or enthesis disease from overload or degeneration.
+  typical_presentation: Localised tendon pain worse with load, morning soreness that eases.
+  supporting_features:
+  - periarticular
+  - enthesitis_dactylitis
+  - worse_with_activity
+  - mechanical_features
+  contradicting_features:
+  - raised_inflammatory_markers
+  - systemic_features
+  discriminator_features:
+  - enthesitis_dactylitis
+  - mechanical_features
+  red_flags: []
+- id: tuberculosis
+  name: Tuberculosis
+  family: infectious
+  mesh_ui: D014376
+  mesh_tree_numbers:
+  - C01.150.252.410.040.552.846
+  summary: Mycobacterial infection with constitutional and pulmonary features.
+  typical_presentation: Chronic productive cough, weight loss, night sweats, risk factors.
+  supporting_features:
+  - productive_cough
+  - systemic_features
+  - fever
+  - tb_history
+  contradicting_features:
+  - acute_onset
+  discriminator_features:
+  - productive_cough
+  - tb_history
+  - systemic_features
+  red_flags:
+  - haemoptysis
+- id: type_2_diabetes
+  name: Type 2 diabetes mellitus
+  family: endocrine_metabolic
+  mesh_ui: D003924
+  mesh_tree_numbers:
+  - C18.452.394.750.149
+  - C19.246.300
+  summary: Metabolic disease relevant as a risk factor and cause of neuropathy.
+  typical_presentation: Chronic course, peripheral neuropathy, infection risk.
+  supporting_features:
+  - chronic_course
+  - peripheral_neuropathy
+  - immunosuppressed
+  contradicting_features: []
+  discriminator_features:
+  - peripheral_neuropathy
+  red_flags: []
+- id: urinary_tract_infection
+  name: Urinary tract infection
+  family: infectious
+  mesh_ui: D014552
+  mesh_tree_numbers:
+  - C01.915
+  - C12.050.351.968.892
+  - C12.200.777.892
+  - C12.950.892
+  summary: Urinary infection that can present with systemic illness in older adults.
+  typical_presentation: Dysuria, frequency, fever, confusion in older adults.
+  supporting_features:
+  - dysuria
+  - fever
+  - sepsis_features
+  contradicting_features: []
+  discriminator_features:
+  - dysuria
+  - fever
+  red_flags:
+  - sepsis_features
+  - immediate_instability
+- id: vasculitis_unspecified
+  name: Vasculitis (unspecified)
+  family: vasculitic
+  mesh_ui: D014657
+  mesh_tree_numbers:
+  - C14.907.940
+  summary: Vasculitis not further characterised from the available state.
+  typical_presentation: Systemic features with raised inflammatory markers and multi-organ involvement.
+  supporting_features:
+  - systemic_features
+  - raised_inflammatory_markers
+  - fever
+  contradicting_features: []
+  discriminator_features:
+  - systemic_features
+  - raised_inflammatory_markers
+  red_flags: []
+- id: vertebral_fracture
+  name: Vertebral compression fracture
+  family: mechanical_degenerative
+  mesh_ui: D016103
+  mesh_tree_numbers:
+  - C26.117.500.500
+  - C26.404.812
+  summary: Acute back pain from vertebral body compression.
+  typical_presentation: Sudden back pain, point tenderness, often minimal trauma in older adults.
+  supporting_features:
+  - acute_onset
+  - night_pain
+  - axial_spine
+  - mechanical_features
+  contradicting_features: []
+  discriminator_features:
+  - acute_onset
+  - axial_spine
+  - night_pain
+  red_flags:
+  - critical_pathology
+- id: vitamin_d_deficiency
+  name: Vitamin D deficiency
+  family: endocrine_metabolic
+  mesh_ui: D014808
+  mesh_tree_numbers:
+  - C18.654.521.500.133.770
+  summary: Common cause of proximal myalgia and bone pain.
+  typical_presentation: Proximal muscle aching, bone pain, chronic course.
+  supporting_features:
+  - proximal_muscle_symptoms
+  - muscle_tenderness
+  - chronic_course
+  - night_pain
+  contradicting_features:
+  - raised_inflammatory_markers
+  - peripheral_synovitis
+  discriminator_features:
+  - proximal_muscle_symptoms
+  - muscle_tenderness
+  red_flags: []

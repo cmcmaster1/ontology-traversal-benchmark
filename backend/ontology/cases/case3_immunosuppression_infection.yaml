@@ -1,0 +1,69 @@
+# =============================================================================
+# Synthetic demonstration case 3 - immunosuppression plus infection
+# =============================================================================
+# Entirely synthetic. A patient on methotrexate and prednisolone develops fever,
+# productive cough and urinary symptoms. The infection watchers should surface
+# newly meaningful risk.
+# =============================================================================
+
+id: case3_immunosuppression_infection
+title: "Immunosuppressed patient developing infection"
+note: >-
+  Synthetic consultation. Methotrexate and prednisolone, three days of fevers,
+  productive cough, dysuria, raised CRP and white cell count.
+speed_factor: 1.0
+
+demographics:
+  age: 64
+  sex: male
+
+expectations:
+  - after_segment: 4
+    watcher: immunosuppressed_significant_infection
+    expected: false
+  - after_segment: 12
+    watcher: immunosuppressed_significant_infection
+    expected: true
+  - after_segment: 12
+    watcher: possible_serious_infection_sepsis
+    expected: true
+  - question: "Anything here that makes a JAK inhibitor unsafe?"
+    expected_intent: medication_safety
+
+script:
+  - speaker: clinician
+    text: "How have you been since starting the methotrexate?"
+  - speaker: patient
+    text: "Not great. I have had fevers for three days and a productive cough."
+  - speaker: clinician
+    text: "Any sputum?"
+  - speaker: patient
+    text: "Yes, green phlegm, and I feel terrible."
+  - speaker: clinician
+    text: "Are you breathless?"
+  - speaker: patient
+    text: "A bit, when I walk upstairs."
+  - speaker: clinician
+    text: "Your temperature is 38.6 and you look unwell."
+  - speaker: patient
+    text: "I feel very unwell and shivery."
+  - speaker: clinician
+    text: "Any urinary symptoms?"
+  - speaker: patient
+    text: "Yes, burning when passing urine."
+  - speaker: clinician
+    text: "You are on methotrexate and prednisolone 10 milligrams daily. Your CRP is 180 and your white cell count is 14."
+  - speaker: clinician
+    text: "I am concerned about a significant infection in an immunosuppressed patient."
+  - speaker: patient
+    text: "Is that serious?"
+  - speaker: clinician
+    text: "It could be. We will need a chest X-ray and a urine culture."
+  - speaker: patient
+    text: "Okay."
+  - speaker: clinician
+    text: "Your sodium is 128 as well."
+  - speaker: patient
+    text: "Is that low?"
+  - speaker: clinician
+    text: "Yes, mildly."

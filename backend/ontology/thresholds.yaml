@@ -1,0 +1,57 @@
+# =============================================================================
+# Tunable thresholds
+# =============================================================================
+# Every value here is an engineering default, not a validated clinical cut-off.
+# They are centralised so they can be reviewed and tuned against observed
+# behaviour. The evaluation harness reports watcher precision/recall so these
+# can be revisited rather than guessed at.
+# =============================================================================
+
+# -- intent routing ---------------------------------------------------------
+intent_min_probability: 0.3
+intent_ambiguous_below: 0.55
+
+# -- ontology beam search ---------------------------------------------------
+beam_width: 4
+max_ontology_depth: 6
+family_min_probability: 0.12
+
+# -- multi-specialty differential allocation --------------------------------
+differential_strategy: beam
+specialty_min_relevance: 0.45
+specialty_strong_relevance: 0.55
+differential_budget: 5
+max_candidates_per_specialty: 4
+
+# -- candidate plausibility -------------------------------------------------
+candidate_min_noul: 0.3
+candidate_strong_noul: 0.65
+max_candidates: 6
+
+# -- external evidence ------------------------------------------------------
+evidence_needed_threshold: 0.5
+evidence_relevance_threshold: 0.5
+evidence_max_records: 4
+
+# -- case mode --------------------------------------------------------------
+mode_confidence: 0.7
+mode_min_stable_evaluations: 2
+mode_reevaluate_after_versions: 4
+
+# -- management reasoning ---------------------------------------------------
+management_default_threshold: 0.75
+management_thresholds:
+  info: 0.8
+  low: 0.8
+  moderate: 0.75
+  high: 0.7
+  critical: 0.6
+
+# -- watchers / alert fatigue ----------------------------------------------
+watcher_default_threshold: 0.85
+watcher_confirmation_min: 0.6
+watcher_dismiss_seconds: 1800
+watcher_max_per_cycle: 3
+
+# -- latency / UX -----------------------------------------------------------
+progressive_render_ms: 900

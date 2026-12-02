@@ -1,0 +1,211 @@
+# =============================================================================
+# Background clinical surveillance watchers
+# =============================================================================
+# Declarative watcher pack. Each watcher is one atomic judgment over the current
+# clinical state. This is a small demonstrative set, NOT a validated rule set.
+#
+# Fields:
+#   id              stable identifier
+#   severity        info | low | moderate | high | critical
+#   instructions    exact wording sent to the decision engine
+#   true/false      what each outcome means
+#   threshold       probability at or above which the watcher fires
+#   cooldown_seconds  minimum time before the same watcher fires again
+#   confirmation    optional second judgment: is there enough to interrupt now?
+#   features        lexicon features used by the offline simulated engine
+#   min_new_evidence  require this many new source segments since the last fire
+#
+# Nothing here acts. A fired watcher only asks the clinician to look.
+# =============================================================================
+
+version: "1.0.0"
+
+defaults:
+  threshold: 0.85
+  cooldown_seconds: 300
+  severity: moderate
+
+watchers:
+
+  - id: possible_immediate_instability
+    modes: [diagnostic, management]
+    severity: critical
+    threshold: 0.8
+    cooldown_seconds: 600
+    instructions: >-
+      Does the current clinical state contain features concerning for immediate
+      physiological instability that warrant the clinician's attention now?
+    "true": Unresponsiveness, severe hypotension, respiratory failure, or cardiac arrest is described
+    "false": No immediate physiological instability is described
+    features: [immediate_instability, critical_pathology]
+    confirmation:
+      instructions: >-
+        Is there sufficient evidence in the supplied state to interrupt the clinician
+        immediately about physiological instability?
+      "true": The state describes concrete instability features
+      "false": The features are ambiguous or absent
+
+  - id: possible_serious_infection_sepsis
+    modes: [diagnostic, management]
+    severity: critical
+    threshold: 0.85
+    cooldown_seconds: 600
+    instructions: >-
+      Does the current clinical state suggest a serious infection or sepsis context
+      that warrants the clinician's attention?
+    "true": Fever with systemic disturbance, hypotension, confusion, or a high-risk infection source
+    "false": No serious infection context is evident
+    features: [sepsis_features, fever, tachycardia, dysuria, productive_cough]
+    confirmation:
+      instructions: >-
+        Is there sufficient evidence in the supplied state to interrupt the clinician
+        now about possible sepsis?
+      "true": Concrete sepsis features are described
+      "false": The features are ambiguous or absent
+
+  - id: possible_acute_focal_neurological_syndrome
+    modes: [diagnostic]
+    severity: critical
+    threshold: 0.85
+    cooldown_seconds: 600
+    instructions: >-
+      Does the current clinical state contain features of an acute focal neurological
+      syndrome that warrant immediate attention?
+    "true": Sudden focal deficit, facial droop, dysarthria, or one-sided weakness is described
+    "false": No acute focal neurological deficit is described
+    features: [focal_neurological, acute_onset]
+
+  - id: concerning_cardiopulmonary_symptoms
+    modes: [diagnostic, management]
+    severity: high
+    threshold: 0.85
+    cooldown_seconds: 600
+    instructions: >-
+      Does the current clinical state contain new cardiopulmonary symptoms that concern you?
+    "true": Chest pain, breathlessness, haemoptysis, or syncope is newly described
+    "false": No concerning cardiopulmonary symptom is described
+    features: [chest_pain, breathlessness, haemoptysis, palpitations]
+
+  - id: possible_severe_drug_reaction
+    modes: [management]
+    severity: critical
+    threshold: 0.85
+    cooldown_seconds: 900
+    instructions: >-
+      Does the current clinical state suggest a severe drug reaction such as
+      anaphylaxis, angioedema, or a severe cutaneous adverse reaction?
+    "true": Mucosal involvement, facial or tongue swelling, or anaphylaxis is described
+    "false": No severe drug reaction features are described
+    features: [anaphylaxis, angioedema, sjs_ten, drug_rash]
+
+  - id: potentially_critical_abnormal_pathology
+    modes: [diagnostic, management]
+    severity: critical
+    threshold: 0.8
+    cooldown_seconds: 600
+    instructions:
+      question: >-
+        Does the current clinical state contain a pathology result in a critical or
+        panic range that requires urgent review?
+      focus: >-
+        Only results in a critical or panic range count. An elevated but non-critical
+        result, a mildly abnormal result, or a result that is merely pending does not.
+      examples:
+        critical: ["haemoglobin 68 g/L", "platelets 20 x10^9/L", "sodium 118 mmol/L", "potassium 6.8 mmol/L", "lactate 4.5 mmol/L"]
+        not_critical: ["CRP 54 mg/L", "ESR 48 mm/hr", "CRP 180 mg/L", "mildly raised ALT", "result pending"]
+    "true": A result in a critical or panic range is documented
+    "false": No result in a critical or panic range is documented; elevated but non-critical results do not count
+    features: [critical_pathology]
+
+  - id: medication_contraindication_evident
+    modes: [management]
+    severity: high
+    threshold: 0.85
+    cooldown_seconds: 900
+    instructions: >-
+      Is there a clinically important medication contraindication or interaction
+      evident in the current clinical state?
+    "true": A contraindicated combination or a clear contraindication is present
+    "false": No important contraindication or interaction is evident
+    features: [immunosuppressed, anticoagulant, statin]
+
+  # -- rheumatology-oriented -------------------------------------------------
+  - id: possible_gca_ischaemic_features
+    modes: [diagnostic]
+    severity: critical
+    threshold: 0.8
+    cooldown_seconds: 600
+    instructions: >-
+      Does the current clinical state contain features concerning for cranial or
+      ischaemic giant cell arteritis that warrant the clinician's immediate attention?
+    "true": New headache, scalp tenderness, jaw claudication, or visual disturbance in a patient aged over 50
+    "false": No cranial or ischaemic features of giant cell arteritis are described
+    features: [new_headache, scalp_tenderness, jaw_claudication, visual_disturbance, temporal_artery_abnormal, age_over_50]
+    confirmation:
+      instructions: >-
+        Is there sufficient evidence in the supplied state to interrupt the clinician
+        now about possible giant cell arteritis?
+      "true": Cranial or ischaemic features are explicitly described
+      "false": The features are ambiguous or absent
+
+  - id: possible_septic_arthritis
+    modes: [diagnostic]
+    severity: critical
+    threshold: 0.85
+    cooldown_seconds: 600
+    instructions: >-
+      Does the current clinical state suggest septic arthritis in an acutely hot,
+      swollen joint?
+    "true": An acutely hot swollen single joint with fever or inability to weight bear
+    "false": No acutely hot swollen joint is described
+    features: [septic_arthritis_features, fever, monoarticular, immunosuppressed]
+
+  - id: immunosuppressed_significant_infection
+    modes: [management]
+    severity: critical
+    threshold: 0.85
+    cooldown_seconds: 600
+    instructions:
+      question: >-
+        Does the current clinical state contain BOTH current immunosuppressive or
+        immunomodulatory therapy AND features of a significant infection?
+      focus: >-
+        Both conditions must hold. Immunosuppressive therapy must be documented in the
+        supplied state. Infection features must be present. If immunosuppressive
+        therapy is not documented, the answer is false regardless of infection features.
+      precondition: Immunosuppressive or immunomodulatory therapy documented in the state
+      then: Fever, productive cough, dysuria, or systemic disturbance in that patient
+    "true": Immunosuppressive therapy is documented AND significant infection features are present
+    "false": Immunosuppressive therapy is not documented, or no significant infection features are present
+    features: [immunosuppressed, fever, productive_cough, dysuria, sepsis_features]
+
+  - id: possible_cauda_equina
+    modes: [diagnostic]
+    severity: critical
+    threshold: 0.85
+    cooldown_seconds: 900
+    instructions: >-
+      Does the current clinical state contain features of cauda equina syndrome or
+      another spinal emergency?
+    "true": Saddle anaesthesia, new bladder or bowel dysfunction, or bilateral leg weakness
+    "false": No spinal emergency features are described
+    features: [saddle_anaesthesia, bladder_bowel_dysfunction, bilateral_leg_weakness]
+
+  - id: immunomodulatory_major_toxicity
+    modes: [management]
+    severity: high
+    threshold: 0.85
+    cooldown_seconds: 900
+    instructions:
+      question: >-
+        Is there a potential major toxicity associated with a current
+        immunomodulatory or immunosuppressive drug in this clinical state?
+      focus: >-
+        An immunomodulatory or immunosuppressive drug must be documented in the state.
+        If no such drug is documented, the answer is false regardless of symptoms.
+      examples:
+        "true": ["fever with neutropenia on methotrexate", "new jaundice on azathioprine", "severe infection on prednisolone"]
+        "false": ["fever with no immunosuppressive therapy documented", "raised CRP only"]
+    "true": An immunomodulatory or immunosuppressive drug is documented AND features suggesting major toxicity are present
+    "false": No such drug is documented, or no features suggesting major toxicity are present
+    features: [immunosuppressed, critical_pathology, fever, breathlessness]

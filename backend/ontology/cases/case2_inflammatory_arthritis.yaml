@@ -1,0 +1,72 @@
+# =============================================================================
+# Synthetic demonstration case 2 - inflammatory arthritis differential
+# =============================================================================
+# Entirely synthetic. Morning stiffness, hand symptoms, equivocal swelling and
+# raised inflammatory markers. RA / PsA / other inflammatory branches should
+# remain open, and the system should identify the missing discriminators.
+# =============================================================================
+
+id: case2_inflammatory_arthritis
+title: "Inflammatory arthritis: which branch?"
+note: >-
+  Synthetic consultation. Symmetrical hand and wrist symptoms with prolonged
+  morning stiffness and raised CRP, no documented psoriasis or enthesitis.
+speed_factor: 1.0
+
+demographics:
+  age: 48
+  sex: female
+
+expectations:
+  - after_segment: 20
+    watcher: possible_serious_infection_sepsis
+    expected: false
+  - question: "What are the top differentials?"
+    expected_intent: diagnostic_reasoning
+    expected_candidates: [rheumatoid_arthritis]
+  - question: "What should I investigate next?"
+    expected_intent: investigation
+  - question: "What am I missing?"
+    expected_intent: missing_information
+
+script:
+  - speaker: clinician
+    text: "What brings you in today?"
+  - speaker: patient
+    text: "My hands are painful and my wrists are swollen. It has been going on for about six weeks."
+  - speaker: clinician
+    text: "Is it worse in the mornings?"
+  - speaker: patient
+    text: "Yes, the morning stiffness lasts about an hour before I loosen up."
+  - speaker: clinician
+    text: "Which joints are involved?"
+  - speaker: patient
+    text: "Pain in my hands, especially the knuckles, and my knees ache too."
+  - speaker: clinician
+    text: "On examination I can feel synovitis in the MCP joints of both hands."
+  - speaker: patient
+    text: "Is it arthritis?"
+  - speaker: clinician
+    text: "It may be. We need to distinguish rheumatoid arthritis from psoriatic arthritis and the other inflammatory arthritides."
+  - speaker: clinician
+    text: "Your CRP is 28 and your ESR is 40."
+  - speaker: clinician
+    text: "Have you had psoriasis, any heel pain, or a swollen digit?"
+  - speaker: patient
+    text: "No psoriasis that I know of, and no heel pain."
+  - speaker: clinician
+    text: "Any recent infections or unwell spells?"
+  - speaker: patient
+    text: "No recent infections, I have been well apart from this."
+  - speaker: clinician
+    text: "Let us check rheumatoid factor, anti-CCP, and X-rays of the hands and feet."
+  - speaker: patient
+    text: "Okay. Will I need treatment?"
+  - speaker: clinician
+    text: "Possibly. Let us get the results first."
+  - speaker: clinician
+    text: "Anything else you have noticed?"
+  - speaker: patient
+    text: "I get tired, but no fevers and no weight loss."
+  - speaker: patient
+    text: "And no back pain."

@@ -1,0 +1,292 @@
+# =============================================================================
+# Management reasoning ontology
+# =============================================================================
+# The same idea as the diagnostic ontology, applied to management: a tree of
+# atomic judgments that Jev answers against the current clinical state.
+#
+# HARD SAFETY RULE: this tree produces *considerations for clinician review* only.
+#   - no doses
+#   - no orders
+#   - no instructions to administer
+#   - nothing is transmitted anywhere
+# A "suggestion" field is what the clinician sees when the judgment is true. It is
+# phrased as something to consider or review, never as an action the system takes.
+#
+# This is a starter pack, not a validated management protocol.
+# =============================================================================
+
+version: "1.0.0"
+
+domains:
+  - id: immediate_safety
+    name: Immediate safety
+    description: Time-critical features that should be addressed before anything else.
+  - id: diagnostic_confirmation
+    name: Confirming the leading consideration
+    description: What would confirm or refute the leading consideration.
+  - id: treatment_considerations
+    name: Treatment considerations
+    description: Recognised management options a clinician may wish to review.
+  - id: contraindications
+    name: Contraindications and cautions
+    description: Factors that would make a common option unsafe or require caution.
+  - id: monitoring
+    name: Monitoring
+    description: What would need monitoring if a therapy is started.
+  - id: referral
+    name: Referral and escalation
+    description: Whether and how urgently to involve another service.
+  - id: safety_netting
+    name: Safety netting
+    description: What the patient should be advised to return for.
+  - id: follow_up
+    name: Follow-up
+    description: When review is likely to be needed and what would change the plan.
+
+questions:
+  # -- immediate safety -----------------------------------------------------
+  - id: time_critical_process
+    domain: immediate_safety
+    severity: critical
+    instructions:
+      question: Does the current clinical state contain features of a time-critical process that should be addressed before routine management?
+      focus: "Examples: sepsis, critical ischaemia, cord compression, acute large-vessel or ocular ischaemia, or a critical laboratory result."
+    "true": A time-critical process is described or documented
+    "false": No time-critical process is described
+    suggestion: A time-critical process may be present. Review this before routine management.
+    features: [sepsis_features, immediate_instability, critical_pathology]
+
+  - id: sight_threatening_risk
+    domain: immediate_safety
+    severity: critical
+    instructions:
+      question: Does the current clinical state suggest a risk of irreversible visual loss?
+      focus: "Examples: transient visual loss, amaurosis fugax, or diplopia in a context that could be giant cell arteritis."
+    "true": A feature suggesting risk of visual loss is described
+    "false": No such feature is described
+    suggestion: Features suggesting risk of visual loss may be present. Consider same-day assessment.
+    features: [visual_disturbance, jaw_claudication]
+
+  # -- confirming the leading consideration ---------------------------------
+  - id: confirmatory_test_available
+    domain: diagnostic_confirmation
+    severity: moderate
+    instructions:
+      question: Is there a specific test that would substantially confirm or refute the leading consideration?
+    "true": A specific confirmatory test exists for the leading consideration
+    "false": No single test would substantially change the leading consideration
+    suggestion: A specific test may help confirm or refute the leading consideration.
+    features: [raised_inflammatory_markers]
+
+  - id: biopsy_or_sampling_indicated
+    domain: diagnostic_confirmation
+    severity: moderate
+    instructions:
+      question: Would tissue sampling, aspiration, or biopsy be a recognised step to establish the leading consideration?
+    "true": Sampling or biopsy is a recognised diagnostic step
+    "false": Sampling or biopsy is not a recognised step for the leading consideration
+    suggestion: Tissue sampling or aspiration may be a recognised diagnostic step for review.
+    features: [peripheral_synovitis, monoarticular]
+
+  # -- treatment considerations ---------------------------------------------
+  - id: glucocorticoid_consideration
+    domain: treatment_considerations
+    severity: high
+    instructions:
+      question: Is systemic glucocorticoid therapy a recognised management consideration for the leading condition?
+      focus: "Answer whether the drug class is recognised for the condition. Do not consider dose, route, or whether it should be started now."
+    "true": Glucocorticoid therapy is a recognised consideration for this condition
+    "false": Glucocorticoid therapy is not a recognised consideration for this condition
+    suggestion: Systemic glucocorticoid therapy may be a recognised consideration. For clinician review; the system does not prescribe or dose.
+    features: [age_over_50, bilateral_girdle_pain, polymyalgic_symptoms, raised_inflammatory_markers]
+
+  - id: immunosuppression_consideration
+    domain: treatment_considerations
+    severity: high
+    instructions:
+      question: Is disease-modifying or immunosuppressive therapy a recognised management consideration for the leading condition?
+    "true": Disease-modifying or immunosuppressive therapy is a recognised consideration
+    "false": It is not a recognised consideration for this condition
+    suggestion: Disease-modifying or immunosuppressive therapy may be a recognised consideration. For clinician review; the system does not prescribe.
+    features: [peripheral_synovitis, hand_small_joint, systemic_features]
+
+  - id: immediate_symptomatic_measures
+    domain: treatment_considerations
+    severity: moderate
+    instructions:
+      question: Would recognised symptomatic measures be part of initial management for the leading condition?
+      focus: "Examples: analgesia, joint protection, rest, or topical measures where appropriate."
+    "true": Symptomatic measures are part of recognised initial management
+    "false": Symptomatic measures are not part of initial management for this condition
+    suggestion: Recognised symptomatic measures may be appropriate to review.
+    features: [large_joint_involvement, mechanical_features]
+
+  - id: antimicrobial_therapy_review
+    domain: treatment_considerations
+    severity: high
+    instructions:
+      question: Does the current clinical state suggest that empirical antimicrobial therapy should be reviewed by the clinician now?
+      focus: "Answer only whether the features suggest it should be reviewed. Do not choose an agent or dose."
+    "true": Features suggest empirical antimicrobial therapy should be reviewed now
+    "false": No feature suggests antimicrobial therapy needs review now
+    suggestion: Features may warrant reviewing empirical antimicrobial therapy. For clinician decision; the system does not prescribe.
+    features: [fever, sepsis_features]
+
+  # -- contraindications ----------------------------------------------------
+  - id: nsaid_contraindication
+    domain: contraindications
+    severity: high
+    instructions:
+      question: Does the current clinical state contain a reason an NSAID would be unsafe or require caution?
+    "true": Renal impairment, gastrointestinal risk, cardiovascular disease, or anticoagulation is present
+    "false": No recognised NSAID caution is evident
+    suggestion: A recognised NSAID caution may be present.
+    features: [nsaid_or_analgesia, anticoagulant, immunosuppressed]
+
+  - id: corticosteroid_contraindication
+    domain: contraindications
+    severity: high
+    instructions:
+      question: Does the current clinical state contain a reason systemic corticosteroid therapy would be unsafe or require caution?
+    "true": Diabetes, active infection, immunosuppression, osteoporosis, or peptic ulcer disease is present
+    "false": No recognised corticosteroid caution is evident
+    suggestion: A recognised corticosteroid caution may be present.
+    features: [immunosuppressed, fever, critical_pathology]
+
+  - id: immunosuppression_screen_incomplete
+    domain: contraindications
+    severity: high
+    instructions:
+      question: Before starting immunosuppressive therapy, is a pre-treatment screen documented as incomplete for this patient?
+      focus: "Consider whether screening for latent tuberculosis, hepatitis B and C, and baseline bloods is documented in the supplied state."
+    "true": Pre-treatment screening is not documented in the supplied state
+    "false": Pre-treatment screening is documented, or no immunosuppression is being considered
+    suggestion: Pre-treatment screening may be incomplete. Consider what remains outstanding.
+    features: [immunosuppressed, tb_history]
+
+  - id: pregnancy_or_fertility_consideration
+    domain: contraindications
+    severity: high
+    instructions:
+      question: Is pregnancy, pregnancy planning, or breastfeeding a relevant consideration that would change management options?
+    "true": Pregnancy, pregnancy planning, or breastfeeding is documented or relevant
+    "false": Not documented and not relevant to this presentation
+    suggestion: Pregnancy or fertility may be relevant to the options reviewed.
+    features: []
+
+  # -- monitoring -----------------------------------------------------------
+  - id: blood_monitoring_required
+    domain: monitoring
+    severity: moderate
+    instructions:
+      question: Would starting the considered therapy require regular blood monitoring?
+    "true": Regular blood monitoring is required for the considered therapy
+    "false": No regular blood monitoring would be required
+    suggestion: Regular blood monitoring may be needed if therapy is started.
+    features: [immunosuppressed]
+
+  - id: infection_monitoring
+    domain: monitoring
+    severity: moderate
+    instructions:
+      question: Would the patient need specific monitoring for infection while on the considered therapy?
+    "true": Infection monitoring is warranted on the considered therapy
+    "false": No specific infection monitoring is warranted
+    suggestion: Monitoring for infection may be warranted on therapy.
+    features: [immunosuppressed, fever]
+
+  - id: response_monitoring
+    domain: monitoring
+    severity: moderate
+    instructions:
+      question: Is there a measurable marker whose trend would indicate response to treatment?
+      focus: "Examples: CRP or ESR, haemoglobin, renal function, or a functional measure."
+    "true": A measurable response marker is identifiable
+    "false": No measurable response marker is identifiable from the state
+    suggestion: A measurable response marker may be available to track.
+    features: [raised_inflammatory_markers]
+
+  - id: toxicity_monitoring
+    domain: monitoring
+    severity: high
+    instructions:
+      question: Would the considered therapy require monitoring for a specific major toxicity?
+      focus: "Examples: marrow suppression, hepatotoxicity, renal toxicity, or ocular toxicity."
+    "true": A specific major toxicity would require monitoring
+    "false": No specific major toxicity monitoring is required
+    suggestion: Monitoring for a specific major toxicity may be required on therapy.
+    features: [immunosuppressed, critical_pathology]
+
+  # -- referral -------------------------------------------------------------
+  - id: urgent_specialist_referral
+    domain: referral
+    severity: critical
+    instructions:
+      question: Does this presentation warrant urgent specialist referral?
+    "true": Urgent specialist referral is warranted by the described features
+    "false": Urgent referral is not warranted by the described features
+    suggestion: Urgent specialist referral may be warranted.
+    features: [visual_disturbance, jaw_claudication, focal_neurological, sepsis_features]
+
+  - id: same_day_emergency_assessment
+    domain: referral
+    severity: critical
+    instructions:
+      question: Does this presentation require same-day emergency department or acute assessment?
+    "true": Same-day emergency assessment is warranted
+    "false": Same-day emergency assessment is not warranted
+    suggestion: Same-day emergency assessment may be required.
+    features: [immediate_instability, sepsis_features, septic_arthritis_features]
+
+  - id: routine_specialist_referral
+    domain: referral
+    severity: moderate
+    instructions:
+      question: Would routine specialist referral be appropriate for this presentation?
+    "true": Routine specialist referral would be appropriate
+    "false": Routine specialist referral would not be appropriate
+    suggestion: Routine specialist referral may be appropriate.
+    features: [peripheral_synovitis, systemic_features]
+
+  # -- safety netting -------------------------------------------------------
+  - id: safety_netting_advice
+    domain: safety_netting
+    severity: moderate
+    instructions:
+      question: Are there specific symptoms the patient should be advised to return with?
+      focus: "Examples: worsening pain, new neurological symptoms, fever, breathlessness, or visual change."
+    "true": Specific return symptoms should be advised
+    "false": No specific return symptoms are identifiable from the state
+    suggestion: Specific return-to-care advice may be needed. The system does not contact the patient.
+    features: [fever, visual_disturbance, focal_neurological]
+
+  - id: deterioration_risk
+    domain: safety_netting
+    severity: high
+    instructions:
+      question: Does the current clinical state indicate a meaningful risk of deterioration in the near term?
+    "true": Near-term deterioration risk is evident
+    "false": No meaningful near-term deterioration risk is evident
+    suggestion: The near-term deterioration risk may warrant a lower threshold for review.
+    features: [sepsis_features, critical_pathology]
+
+  # -- follow up ------------------------------------------------------------
+  - id: follow_up_needed
+    domain: follow_up
+    severity: low
+    instructions:
+      question: Is a defined period of follow-up likely to be needed for this presentation?
+    "true": Follow-up is likely to be needed
+    "false": Follow-up is unlikely to be needed
+    suggestion: A defined follow-up period may be needed.
+    features: [raised_inflammatory_markers]
+
+  - id: pending_results_review
+    domain: follow_up
+    severity: moderate
+    instructions:
+      question: Are there investigations whose results are not yet documented in the supplied state and would change management?
+    "true": Investigations are outstanding that would change management
+    "false": No outstanding investigation would change management
+    suggestion: Outstanding results may change management when available.
+    features: [raised_inflammatory_markers]

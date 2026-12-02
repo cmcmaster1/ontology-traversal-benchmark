@@ -1,0 +1,4 @@
+{
+  "level": "Given the entire current clinical state, what level of care is needed and how urgently? Assess any concerning presentation, including concerns outside named watcher categories. Use documented evidence; missing observations are unknown, not normal. Choose the most urgent supported level. Do not equate diagnostic uncertainty alone with emergency care.",
+  "confirm": "Does the documented state independently provide sufficient evidence to interrupt the clinician now to consider immediate emergency department or emergency service assessment?"
+}

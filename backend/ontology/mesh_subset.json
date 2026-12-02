@@ -1,0 +1,533 @@
+{
+  "descriptors": [
+    {
+      "name": "Amyloidosis",
+      "tree_numbers": [
+        "C18.452.845.500"
+      ],
+      "ui": "D000686"
+    },
+    {
+      "name": "Arthritis, Infectious",
+      "tree_numbers": [
+        "C01.100",
+        "C05.550.114.099"
+      ],
+      "ui": "D001170"
+    },
+    {
+      "name": "Arthritis, Rheumatoid",
+      "tree_numbers": [
+        "C05.550.114.154",
+        "C05.799.114",
+        "C17.300.775.099",
+        "C20.111.199"
+      ],
+      "ui": "D001172"
+    },
+    {
+      "name": "Behcet Syndrome",
+      "tree_numbers": [
+        "C07.465.075",
+        "C11.941.879.780.880.200",
+        "C14.907.940.100",
+        "C16.320.382.250",
+        "C17.800.827.368.250",
+        "C17.800.862.150"
+      ],
+      "ui": "D001528"
+    },
+    {
+      "name": "Bursitis",
+      "tree_numbers": [
+        "C05.550.251"
+      ],
+      "ui": "D002062"
+    },
+    {
+      "name": "Chondrocalcinosis",
+      "tree_numbers": [
+        "C05.550.114.264",
+        "C05.550.354.125"
+      ],
+      "ui": "D002805"
+    },
+    {
+      "name": "Connective Tissue Diseases",
+      "tree_numbers": [
+        "C17.300"
+      ],
+      "ui": "D003240"
+    },
+    {
+      "name": "Cushing Syndrome",
+      "tree_numbers": [
+        "C19.053.800.367"
+      ],
+      "ui": "D003480"
+    },
+    {
+      "name": "Depression",
+      "tree_numbers": [
+        "F01.145.126.350",
+        "F01.470.282"
+      ],
+      "ui": "D003863"
+    },
+    {
+      "name": "Drug Eruptions",
+      "tree_numbers": [
+        "C17.800.174.600",
+        "C25.100.468.380"
+      ],
+      "ui": "D003875"
+    },
+    {
+      "name": "Dermatomyositis",
+      "tree_numbers": [
+        "C05.651.594.819.500",
+        "C10.668.491.562.575.500",
+        "C17.300.250",
+        "C17.800.185"
+      ],
+      "ui": "D003882"
+    },
+    {
+      "name": "Diabetes Mellitus, Type 2",
+      "tree_numbers": [
+        "C18.452.394.750.149",
+        "C19.246.300"
+      ],
+      "ui": "D003924"
+    },
+    {
+      "name": "Endocarditis",
+      "tree_numbers": [
+        "C14.280.282"
+      ],
+      "ui": "D004696"
+    },
+    {
+      "name": "Fibromyalgia",
+      "tree_numbers": [
+        "C05.651.324",
+        "C05.799.321",
+        "C10.668.491.425"
+      ],
+      "ui": "D005356"
+    },
+    {
+      "name": "Gout",
+      "tree_numbers": [
+        "C05.550.114.423",
+        "C05.550.354.500",
+        "C05.799.414",
+        "C16.320.565.798.368",
+        "C18.452.648.798.368"
+      ],
+      "ui": "D006073"
+    },
+    {
+      "name": "Hypercalcemia",
+      "tree_numbers": [
+        "C18.452.174.451",
+        "C18.452.950.340"
+      ],
+      "ui": "D006934"
+    },
+    {
+      "name": "Hyperthyroidism",
+      "tree_numbers": [
+        "C19.874.397"
+      ],
+      "ui": "D006980"
+    },
+    {
+      "name": "Hypothyroidism",
+      "tree_numbers": [
+        "C19.874.482"
+      ],
+      "ui": "D007037"
+    },
+    {
+      "name": "Lupus Erythematosus, Systemic",
+      "tree_numbers": [
+        "C17.300.480",
+        "C20.111.590"
+      ],
+      "ui": "D008180"
+    },
+    {
+      "name": "Lyme Disease",
+      "tree_numbers": [
+        "C01.150.252.400.536",
+        "C01.150.252.400.794.352.250",
+        "C01.920.930.513"
+      ],
+      "ui": "D008193"
+    },
+    {
+      "name": "Lymphoma",
+      "tree_numbers": [
+        "C04.557.386",
+        "C15.604.515.569",
+        "C20.683.515.761"
+      ],
+      "ui": "D008223"
+    },
+    {
+      "name": "Multiple Myeloma",
+      "tree_numbers": [
+        "C04.557.595.500",
+        "C14.907.454.460",
+        "C15.378.147.780.650",
+        "C15.378.463.515.460",
+        "C20.683.515.845",
+        "C20.683.780.650"
+      ],
+      "ui": "D009101"
+    },
+    {
+      "name": "Multiple Sclerosis",
+      "tree_numbers": [
+        "C10.114.375.500",
+        "C10.314.350.500",
+        "C20.111.258.250.500"
+      ],
+      "ui": "D009103"
+    },
+    {
+      "name": "Myositis",
+      "tree_numbers": [
+        "C05.651.594",
+        "C10.668.491.562"
+      ],
+      "ui": "D009220"
+    },
+    {
+      "name": "Neoplasms",
+      "tree_numbers": [
+        "C04"
+      ],
+      "ui": "D009369"
+    },
+    {
+      "name": "Osteoarthritis",
+      "tree_numbers": [
+        "C05.550.114.606",
+        "C05.799.613"
+      ],
+      "ui": "D010003"
+    },
+    {
+      "name": "Osteomalacia",
+      "tree_numbers": [
+        "C05.116.198.816.640",
+        "C18.452.104.816.640",
+        "C18.452.174.845.640",
+        "C18.654.521.500.133.770.734.640"
+      ],
+      "ui": "D010018"
+    },
+    {
+      "name": "Osteomyelitis",
+      "tree_numbers": [
+        "C01.160.495",
+        "C05.116.165.495"
+      ],
+      "ui": "D010019"
+    },
+    {
+      "name": "Paraneoplastic Syndromes",
+      "tree_numbers": [
+        "C04.730"
+      ],
+      "ui": "D010257"
+    },
+    {
+      "name": "Parkinson Disease",
+      "tree_numbers": [
+        "C10.228.140.079.862.500",
+        "C10.228.662.600.400",
+        "C10.574.928.750"
+      ],
+      "ui": "D010300"
+    },
+    {
+      "name": "Polyarteritis Nodosa",
+      "tree_numbers": [
+        "C14.907.940.090.720",
+        "C14.907.940.897.500",
+        "C17.800.862.625"
+      ],
+      "ui": "D010488"
+    },
+    {
+      "name": "Pneumonia",
+      "tree_numbers": [
+        "C01.748.610",
+        "C08.381.677",
+        "C08.730.610"
+      ],
+      "ui": "D011014"
+    },
+    {
+      "name": "Polymyalgia Rheumatica",
+      "tree_numbers": [
+        "C05.651.742",
+        "C05.799.720",
+        "C17.300.775.720"
+      ],
+      "ui": "D011111"
+    },
+    {
+      "name": "Polyneuropathies",
+      "tree_numbers": [
+        "C10.668.829.800"
+      ],
+      "ui": "D011115"
+    },
+    {
+      "name": "Radiculopathy",
+      "tree_numbers": [
+        "C10.668.829.820"
+      ],
+      "ui": "D011843"
+    },
+    {
+      "name": "Sarcoidosis",
+      "tree_numbers": [
+        "C15.604.515.827",
+        "C20.543.418.575"
+      ],
+      "ui": "D012507"
+    },
+    {
+      "name": "Scleroderma, Systemic",
+      "tree_numbers": [
+        "C17.300.799",
+        "C17.800.784"
+      ],
+      "ui": "D012595"
+    },
+    {
+      "name": "Sjogren's Syndrome",
+      "tree_numbers": [
+        "C05.550.114.154.774",
+        "C05.799.114.774",
+        "C07.465.815.929.669",
+        "C11.496.260.719",
+        "C17.300.775.099.774",
+        "C20.111.199.774"
+      ],
+      "ui": "D012859"
+    },
+    {
+      "name": "Spinal Stenosis",
+      "tree_numbers": [
+        "C05.116.900.825"
+      ],
+      "ui": "D013130"
+    },
+    {
+      "name": "Giant Cell Arteritis",
+      "tree_numbers": [
+        "C10.114.875.700",
+        "C10.228.140.300.850.500",
+        "C14.907.253.946.700",
+        "C14.907.940.090.530",
+        "C14.907.940.907.700",
+        "C17.800.862.252",
+        "C20.111.258.962.800"
+      ],
+      "ui": "D013700"
+    },
+    {
+      "name": "Tuberculosis",
+      "tree_numbers": [
+        "C01.150.252.410.040.552.846"
+      ],
+      "ui": "D014376"
+    },
+    {
+      "name": "Urinary Tract Infections",
+      "tree_numbers": [
+        "C01.915",
+        "C12.050.351.968.892",
+        "C12.200.777.892",
+        "C12.950.892"
+      ],
+      "ui": "D014552"
+    },
+    {
+      "name": "Vasculitis",
+      "tree_numbers": [
+        "C14.907.940"
+      ],
+      "ui": "D014657"
+    },
+    {
+      "name": "Vitamin D Deficiency",
+      "tree_numbers": [
+        "C18.654.521.500.133.770"
+      ],
+      "ui": "D014808"
+    },
+    {
+      "name": "Granulomatosis with Polyangiitis",
+      "tree_numbers": [
+        "C08.381.483.950",
+        "C14.907.940.897.249.750",
+        "C17.800.862.105.875",
+        "C20.111.193.875"
+      ],
+      "ui": "D014890"
+    },
+    {
+      "name": "Arthritis, Psoriatic",
+      "tree_numbers": [
+        "C05.116.900.853.625.800.424",
+        "C05.550.114.145",
+        "C05.550.114.865.800.424",
+        "C17.800.859.675.175"
+      ],
+      "ui": "D015535"
+    },
+    {
+      "name": "Fatigue Syndrome, Chronic",
+      "tree_numbers": [
+        "C05.651.310",
+        "C10.586.500.600",
+        "C10.668.364",
+        "C23.550.291.500.392"
+      ],
+      "ui": "D015673"
+    },
+    {
+      "name": "Spinal Fractures",
+      "tree_numbers": [
+        "C26.117.500.500",
+        "C26.404.812"
+      ],
+      "ui": "D016103"
+    },
+    {
+      "name": "Antiphospholipid Syndrome",
+      "tree_numbers": [
+        "C20.111.197"
+      ],
+      "ui": "D016736"
+    },
+    {
+      "name": "Arthritis, Reactive",
+      "tree_numbers": [
+        "C01.100.500",
+        "C05.116.900.853.625.800.637",
+        "C05.550.114.099.500",
+        "C05.550.114.865.800.637",
+        "C23.550.291.500.829.125"
+      ],
+      "ui": "D016918"
+    },
+    {
+      "name": "Polymyositis",
+      "tree_numbers": [
+        "C05.651.594.819",
+        "C10.668.491.562.575"
+      ],
+      "ui": "D017285"
+    },
+    {
+      "name": "Hypophosphatemia",
+      "tree_numbers": [
+        "C18.452.750.400"
+      ],
+      "ui": "D017674"
+    },
+    {
+      "name": "Anemia, Iron-Deficiency",
+      "tree_numbers": [
+        "C15.378.050.196.300",
+        "C18.452.565.400.500"
+      ],
+      "ui": "D018798"
+    },
+    {
+      "name": "Sepsis",
+      "tree_numbers": [
+        "C01.757",
+        "C23.550.470.790.500"
+      ],
+      "ui": "D018805"
+    },
+    {
+      "name": "Sleep Apnea, Obstructive",
+      "tree_numbers": [
+        "C08.618.085.852.850",
+        "C10.886.425.800.750.850"
+      ],
+      "ui": "D020181"
+    },
+    {
+      "name": "Stroke",
+      "tree_numbers": [
+        "C10.228.140.300.775",
+        "C14.907.253.855"
+      ],
+      "ui": "D020521"
+    },
+    {
+      "name": "Spondylarthritis",
+      "tree_numbers": [
+        "C05.116.900.853.625",
+        "C05.550.114.865"
+      ],
+      "ui": "D025241"
+    },
+    {
+      "name": "Tendinopathy",
+      "tree_numbers": [
+        "C05.651.869",
+        "C26.874.800"
+      ],
+      "ui": "D052256"
+    },
+    {
+      "name": "Microscopic Polyangiitis",
+      "tree_numbers": [
+        "C10.228.140.300.275.600",
+        "C14.907.253.329.600",
+        "C14.907.940.897.249.500",
+        "C17.800.862.105.750",
+        "C20.111.193.750"
+      ],
+      "ui": "D055953"
+    },
+    {
+      "name": "Drug-Related Side Effects and Adverse Reactions",
+      "tree_numbers": [
+        "C25.100"
+      ],
+      "ui": "D064420"
+    },
+    {
+      "name": "Rotator Cuff Injuries",
+      "tree_numbers": [
+        "C26.761.340",
+        "C26.803.063",
+        "C26.874.400"
+      ],
+      "ui": "D000070636"
+    },
+    {
+      "name": "Cauda Equina Syndrome",
+      "tree_numbers": [
+        "C10.668.829.550.350",
+        "C10.668.829.800.750.150"
+      ],
+      "ui": "D000077684"
+    }
+  ],
+  "release": "2026",
+  "source": "/var/folders/ht/_pjtbr7d5gn1_3mmjzswhgt80000gp/T/opencode/mesh/desc2026.xml"
+}

@@ -1,0 +1,84 @@
+# =============================================================================
+# MCP evidence servers
+# =============================================================================
+# Evidence retrieval is delegated to Model Context Protocol servers rather than
+# hand-rolled HTTP adapters per service. Swapping or adding a server is a change to
+# this file, not to code.
+#
+# Each binding maps a source *kind* onto a tool call:
+#   server        which MCP server (by key under `servers`)
+#   search_tool   the tool that finds candidate records
+#   search_args   arguments, with {query} and {limit} substituted
+#   id_path       where identifiers live in the tool's structuredContent
+#   fetch_tool    optional second tool that returns full records for those ids
+#   fetch_id_arg  the argument name that takes the id list
+#   result_shape  "markdown" or "structured" (the parser tolerates either)
+#
+# Verified against the server below (MCP 2025-06-18, Streamable HTTP + SSE).
+# =============================================================================
+
+version: "1.0"
+
+servers:
+  pubmed:
+    url: "https://pubmed.caseyjhand.com/mcp"
+    enabled: true
+    timeout_s: 25.0
+    note: >-
+      cyanheads/pubmed-mcp-server public hosted instance. 11 tools across PubMed,
+      PMC and Europe PMC, including MeSH vocabulary lookup. Self-host with
+      `npx @cyanheads/pubmed-mcp-server` and change this URL to keep queries on-site.
+
+bindings:
+  guideline:
+    server: pubmed
+    search_tool: pubmed_search_articles
+    search_args:
+      query: "{query}"
+      maxResults: "{limit}"
+      publicationTypes: ["Guideline", "Practice Guideline"]
+    id_path: pmids
+    fetch_tool: pubmed_fetch_articles
+    fetch_id_arg: pmids
+    result_shape: markdown
+    note: Publication-type filtered, so a guideline is what comes back.
+
+  systematic_review:
+    server: pubmed
+    search_tool: pubmed_search_articles
+    search_args:
+      query: "{query}"
+      maxResults: "{limit}"
+      publicationTypes: ["Systematic Review", "Meta-Analysis"]
+    id_path: pmids
+    fetch_tool: pubmed_fetch_articles
+    fetch_id_arg: pmids
+    result_shape: markdown
+
+  trial:
+    server: pubmed
+    search_tool: pubmed_search_articles
+    search_args:
+      query: "{query}"
+      maxResults: "{limit}"
+      publicationTypes: ["Randomized Controlled Trial", "Clinical Trial"]
+    id_path: pmids
+    fetch_tool: pubmed_fetch_articles
+    fetch_id_arg: pmids
+    result_shape: markdown
+
+  review:
+    server: pubmed
+    search_tool: pubmed_search_articles
+    search_args:
+      query: "{query}"
+      maxResults: "{limit}"
+      publicationTypes: ["Review"]
+    id_path: pmids
+    fetch_tool: pubmed_fetch_articles
+    fetch_id_arg: pmids
+    result_shape: markdown
+
+  # Approved product information is not served by the PubMed MCP server, so
+  # `drug_label` intentionally has no binding here. The openFDA HTTP source covers
+  # it. Add a binding if you point this at a drug-label MCP server.
